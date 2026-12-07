@@ -55,7 +55,7 @@ export default class Computer {
 
         labelContext.font = '600 21px Arial';
         labelContext.fillText(
-            'AI Agent, robotics and computer vision systems.',
+            'Embodied AI, robotics and computer vision systems.',
             34,
             154
         );

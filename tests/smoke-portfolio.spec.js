@@ -21,24 +21,24 @@ test('renders the complete bilingual portfolio without school name or overflow',
     await expect(page.locator('h1')).toContainText('智能系统');
     await expect(page.locator('.experience-row')).toHaveCount(2);
     await expect(page.locator('.detail-drawer')).toHaveCount(2);
-    await expect(page.locator('.project-card')).toHaveCount(5);
-    await expect(page.locator('.project-media img')).toHaveCount(5);
-    await expect(page.locator('.project-media img').nth(0)).toHaveAttribute('src', 'assets/project-robomaster-autoaim.jpg');
-    await expect(page.locator('.project-media img').nth(1)).toHaveAttribute('src', 'assets/project-robomaster-navigation.jpg');
-    await expect(page.locator('.project-media img').nth(4)).toHaveAttribute('src', 'assets/project-inventory.jpg');
+    await expect(page.locator('.project-card')).toHaveCount(4);
+    await expect(page.locator('.project-media img')).toHaveCount(4);
+    await expect(page.locator('.project-media img').nth(0)).toHaveAttribute('src', 'assets/project-robomaster-navigation.jpg');
+    await expect(page.locator('.project-media img').nth(1)).toHaveAttribute('src', 'assets/project-robomaster-autoaim.jpg');
+    await expect(page.locator('.project-media img').nth(3)).toHaveAttribute('src', 'assets/project-inventory.jpg');
     await expect(page.locator('.publication-card')).toHaveCount(2);
     await expect(page.locator('.method-step')).toHaveCount(5);
-    await expect(page.locator('.skill-card')).toHaveCount(5);
+    await expect(page.locator('.skill-card')).toHaveCount(6);
     await expect(page.locator('.award-columns > div')).toHaveCount(4);
     await expect(page.locator('.education-honors span')).toHaveCount(6);
     await expect(page.locator('.education-honors')).toContainText('两届国家奖学金');
     await expect(page.locator('.education-honors')).toContainText('优秀毕业生');
     await expect(page.locator('body')).toContainText('TAAC 2026 腾讯广告算法大赛');
-    await expect(page.locator('body')).toContainText('ROS 2 机器人导航开发');
-    await expect(page.locator('body')).toContainText('Stemm 家庭陪护机器人');
+    await expect(page.locator('body')).toContainText('宇树 R1 雪糕制作机器人');
+    await expect(page.locator('body')).toContainText('家庭陪护导航机器人');
     await expect(page.locator('body')).toContainText('RoboMaster 机器人自瞄系统');
     await expect(page.locator('body')).toContainText('RoboMaster 机器人自主导航');
-    await expect(page.locator('body')).toContainText('算法核心开发');
+    await expect(page.locator('body')).toContainText('机器人算法开发');
     await expect(page.locator('body')).not.toContainText('AI Agent 简历生成与优化平台');
     await expect(page.locator('body')).toContainText('AAAI 2027 · CCF-A · Submitted');
     await expect(page.locator('body')).toContainText('Submission 3748');
@@ -53,8 +53,8 @@ test('renders the complete bilingual portfolio without school name or overflow',
         englishProjects: window.PORTFOLIO_DATA.CONTENT.en.projects.length,
     }))).toEqual({
         languages: ['zh-CN', 'en'],
-        chineseProjects: 5,
-        englishProjects: 5,
+        chineseProjects: 4,
+        englishProjects: 4,
     });
 
     await expect.poll(async () => page.locator('.brand img').evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
@@ -158,7 +158,7 @@ test('supports language, navigation, and expandable details', async ({ page, isM
     await expect(page.locator('h1')).toContainText('Intelligent Systems');
     await expect(minimizeButton).toHaveAttribute('aria-label', 'Minimize window');
     await expect(closeButton).toHaveAttribute('title', 'Close window');
-    await expect(page.locator('.project-card')).toHaveCount(5);
+    await expect(page.locator('.project-card')).toHaveCount(4);
     await expect(page.locator('.publication-card')).toHaveCount(2);
 
     await languageButton.click();
@@ -463,9 +463,9 @@ test('exposes crawlable SEO metadata', async ({ page, request, isMobile }) => {
     test.skip(isMobile, 'metadata only needs one browser pass');
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-    await expect(page).toHaveTitle('李祖钜 Gavin | AI Agent、机器人与计算机视觉作品集');
+    await expect(page).toHaveTitle('李祖钜 Gavin | 具身智能、机器人与计算机视觉作品集');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /李祖钜 Gavin.*AI Agent/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /李祖钜 Gavin.*具身智能/);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index,follow,max-image-preview:large');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://lizuju.github.io/');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://lizuju.github.io/portfolio/assets/portfolio-hero.jpg');

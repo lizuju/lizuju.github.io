@@ -8,8 +8,8 @@
         document.querySelectorAll(`[data-list="${name}"]`).forEach((container) => {
             const tagList = [
                 'heroTags',
+                'r1ExperienceStack',
                 'navigationExperienceStack',
-                'stemmExperienceStack',
                 'educationHighlights'
             ].includes(name);
             container.replaceChildren();
@@ -229,8 +229,8 @@
 
         document.documentElement.lang = currentLang === 'zh-CN' ? 'zh-CN' : 'en';
         document.title = currentLang === 'zh-CN'
-            ? '李祖钜 Gavin | AI Agent、机器人与计算机视觉作品集'
-            : 'Gavin Lizuju | AI Agent, Robotics and Computer Vision Portfolio';
+            ? '李祖钜 Gavin | 具身智能、机器人与计算机视觉作品集'
+            : 'Gavin Lizuju | Embodied AI, Robotics and Computer Vision Portfolio';
 
         document.querySelectorAll('[data-i18n]').forEach((element) => {
             const key = element.getAttribute('data-i18n');
@@ -251,6 +251,10 @@
             const key = element.getAttribute('data-i18n-title');
             if (copy[key]) element.setAttribute('title', copy[key]);
         });
+        document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+            const key = element.getAttribute('data-i18n-alt');
+            if (copy[key]) element.setAttribute('alt', copy[key]);
+        });
 
         document.querySelectorAll('[data-i18n-lines]').forEach((element) => {
             const key = element.getAttribute('data-i18n-lines');
@@ -263,10 +267,10 @@
             });
         });
 
+        renderList('r1Experience', copy.r1Experience);
+        renderList('r1ExperienceStack', copy.r1ExperienceStack);
         renderList('navigationExperience', copy.navigationExperience);
         renderList('navigationExperienceStack', copy.navigationExperienceStack);
-        renderList('stemmExperience', copy.stemmExperience);
-        renderList('stemmExperienceStack', copy.stemmExperienceStack);
         renderList('heroTags', copy.heroTags);
         renderList('modeling', copy.modeling);
         renderList('robotics', copy.robotics);

@@ -164,12 +164,12 @@ const LoadingScreen: React.FC = () => {
                             </div>
                         </div>
                         <div style={styles.headerInfo}>
-                            <p>Released: 07/10/2026</p>
+                            <p>Released: 12/06/2026</p>
                             <p>GAVIN BIOS / PORTFOLIO SYSTEM</p>
                         </div>
                     </div>
                     <div style={styles.body} className="loading-screen-body">
-                        <p>AI AGENT / ROBOTICS / COMPUTER VISION</p>
+                        <p>EMBODIED AI / ROBOTICS / COMPUTER VISION</p>
                         <div style={styles.spacer} />
                         <p>Gavin Portfolio System V1.0</p>
                         <p>Checking memory : 14000 OK</p>

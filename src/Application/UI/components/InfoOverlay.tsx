@@ -7,7 +7,7 @@ interface InfoOverlayProps {
 }
 
 const NAME_TEXT = 'Gavin Lizuju';
-const TITLE_TEXT = 'AI Agent · Robotics · Computer Vision';
+const TITLE_TEXT = 'Embodied AI · Robotics · Computer Vision';
 const MULTIPLIER = 1;
 
 const InfoOverlay: React.FC<InfoOverlayProps> = ({ visible }) => {
