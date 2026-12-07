@@ -716,23 +716,24 @@
             navContact: '联系',
             heroName: '李祖钜 Gavin',
             heroTitle: ['智能系统', '视觉算法', '机器人开发'],
-            heroSummary: '把自主导航、AI Agent、推荐算法与视觉感知做成可运行的机器人系统。',
+            heroSummary: '把具身智能、自主导航、推荐算法与视觉感知做成可运行的机器人系统。',
             heroPrimary: '查看工作经历',
             heroSecondary: '联系我',
-            heroTags: ['ROS 2', 'AI Agent', 'Computer Vision', 'Robotics'],
-            briefAgentLabel: 'Agent 链路',
-            briefAgentValue: '语音、检索、工具调用到硬件动作',
+            heroTags: ['ROS 2', 'Embodied AI', 'Computer Vision', 'Robotics'],
+            briefEmbodiedLabel: '具身操作',
+            briefEmbodiedValue: '遥操作、数据采集、模仿学习到端侧部署',
             briefVisionLabel: '机器人感知',
             briefVisionValue: 'LiDAR、RGB-D、目标检测与定位',
             briefProductLabel: '导航与执行',
-            briefProductValue: '建图定位、路径规划、动态避障与设备动作',
+            briefProductValue: '建图定位、自主探索、路径规划与故障恢复',
+            heroImageAlt: '双臂人形机器人用灵巧手拉下雪糕机拉杆，用夹爪接住纸杯',
             signalRole: '当前方向',
-            signalTitle: 'ROS 2 自主导航与 Stemm 家庭陪护机器人',
-            signalStack: 'ROS 2 / Nav2 / Jetson Orin / ESP32',
+            signalTitle: '宇树 R1 双臂模仿学习与家庭陪护导航机器人',
+            signalStack: 'LeRobot / ACT / Isaac Sim / ROS 2 / Nav2',
             metricRank: '计算机专业综合排名',
             metricScholarship: '国家奖学金',
             metricAwards: '竞赛与创新项目荣誉',
-            metricFocus: '自主导航、Agent 交互与论文研究',
+            metricFocus: '具身智能、自主导航与论文研究',
             methodKicker: 'Method',
             methodTitle: '把复杂系统收束成可交付结果',
             methodBody: '先澄清，再提炼。先跑通闭环，再加固和打磨。',
@@ -741,22 +742,22 @@
             experienceKicker: 'Experience',
             experienceTitle: '让感知、决策与运动控制形成闭环',
             experienceCompany: '广东华南虎科技有限公司',
-            experienceRole: '算法核心开发',
-            navigationExperienceTitle: 'ROS 2 机器人导航开发',
-            navigationExperienceBody: '面向家庭陪护场景开发智能移动底盘，集成自主建图导航、视觉人体跟随、语音召唤、动态避障与自动回充能力。',
-            stemmExperienceTitle: 'Stemm 家庭陪护机器人',
-            stemmExperienceBody: '面向家庭陪护场景构建多模态智能交互机器人，集成语音对话、视觉理解与情感计算能力。',
+            experienceRole: '机器人算法开发',
+            r1ExperienceTitle: '宇树 R1 雪糕制作机器人',
+            r1ExperienceBody: '基于宇树 R1-A7（左 O6 灵巧手、右 Dex1-1 夹爪）打通遥操作、数据采集、模仿学习与端侧部署，实现抓杯、转身、拉杆接雪糕、放杯的长时序双臂自主作业。',
+            navigationExperienceTitle: '家庭陪护导航机器人',
+            navigationExperienceBody: '面向家庭陪护场景开发智能移动底盘，集成自主探索建图、导航、人体跟随、语音召唤与自动回充。',
             experienceDetailLabel: '查看完整工作内容',
+            r1MapTeleop: '遥操作',
+            r1MapData: '数据采集',
+            r1MapPolicy: '模仿学习',
+            r1MapDeploy: '端侧部署',
             navigationMapMapping: '建图定位',
             navigationMapExploration: '前沿探索',
             navigationMapPlanning: '路径规划',
             navigationMapFollowing: '跟随回充',
-            stemmMapVoice: '语音输入',
-            stemmMapReasoning: '模型推理',
-            stemmMapTools: '工具调用',
-            stemmMapDevice: '硬件执行',
             projectsKicker: 'Selected work',
-            projectsTitle: '五个代表项目',
+            projectsTitle: '四个代表项目',
             projectDetailLabel: '展开技术细节',
             projectGitHub: '查看 GitHub',
             publicationsKicker: 'Research',
@@ -781,7 +782,7 @@
             educationKicker: 'Education',
             educationTitle: '计算机科学与技术（本科）',
             educationBody: '综合排名 3/219；可使用英语、普通话和广东话工作沟通。',
-            educationHighlights: ['两届国家奖学金', '励志榜样', '优秀毕业生', '校一等奖学金', '大学生年度人物', '学习先锋'],
+            educationHighlights: ['两届国家奖学金', '励志榜样', '优秀毕业生', '一等奖学金', '大学生年度人物', '学习先锋'],
             contactKicker: 'Contact',
             contactTitle: '如果你需要把智能能力落到真实设备和产品里，可以联系我。',
             contactEmail: '邮箱',
@@ -793,7 +794,7 @@
             contactCopied: '已复制：',
             contactCopyFailed: '复制失败，请选中并复制上方联系方式。',
             resumeDownload: '下载简历 PDF',
-            resumeDetails: '中文版 · 5 页 · 577 KB',
+            resumeDetails: '中文版 · 4 页 · 599 KB',
             footerName: '李祖钜 Gavin / Portfolio',
             footerTop: '回到顶部',
             methods: [
@@ -823,143 +824,131 @@
                     body: '用排版、间距、动效和浏览器回归把体验从“能用”推到“稳定好用”。'
                 }
             ],
+            r1Experience: [
+                '基于 Vision Pro 开发双臂机械臂遥操作，以 Pinocchio + CasADi 优化式逆运动学抑制肘部漂移，以 Dex Retargeting 实现灵巧手动作重定向；解决实时控制抖动，稳定 40 Hz 控制闭环并加入断流恢复。',
+                '搭建多相机数据采集系统，针对跨主机时钟漂移实现时间同步与因果对齐，剔除失效帧保证数据质量；构建 4 路相机、24 维动作的 LeRobot 模仿学习数据集，以 HG-DAgger 人在环补采纠偏数据。',
+                '基于 ACT 模仿学习框架，以 Rectified Flow 生成式动作头替换原解码器，10 步积分生成 80 步动作块，实现 Real-Time Chunking 实时推理并与 Temporal Ensemble 真机对比；训练引入 EMA、学习率预热与余弦退火及数据增强；排查混合精度推理问题，模型推理时延由 46 ms 降至 17 ms。',
+                '针对长时序任务卡在出料阶段，引入相位条件策略、任务完成度预测与松杆判定，任务成功率提升至 98%；搭建“真机评测—失败归因—DAgger 补采—再训练”数据闭环；在 Isaac Sim 搭建机器人仿真模型，经 ONNX + TensorRT 完成端侧部署。'
+            ],
+            r1ExperienceStack: [
+                'Python', 'Vision Pro', 'Pinocchio', 'CasADi', 'Dex Retargeting', 'LeRobot',
+                'HG-DAgger', 'ACT', 'Rectified Flow', 'Isaac Sim', 'ONNX', 'TensorRT'
+            ],
             navigationExperience: [
-                '融合 LiDAR、轮式里程计与 IMU，搭建 Cartographer 2D / SLAM Toolbox 建图定位链路，维护 map → odom_combined → base_footprint TF，完成地图保存、定位导航与返航。',
-                '实现 RRT Frontier Exploration 与 Coverage Frontier 选点，基于 OccupancyGrid 完成可达域搜索、前沿聚类和候选评分，并结合全局 / 局部 Costmap 剔除障碍及不可达目标。',
-                '基于 Nav2 配置 Planner、MPPI Controller 与 Behavior Tree，面向 Jetson Orin 调优导航参数，并利用 LaserScan、TF 与 Action Feedback 实现卡死检测、Costmap 清理、Spin / Wait 恢复和零速锁停。',
-                '开发 YOLO TensorRT + RGB-D 人体检测、身份锁定与距离估计，结合视觉 PD / Nav2 实现人体跟随与避障；接入麦克风阵列 awake_angle、ROS 2 Service / Action 和 MQTT，实现声源定向、语音控制跟随及红外寻桩回充。'
+                '融合 LiDAR、轮式里程计与 IMU 实现多传感器融合定位，EKF 输出连续里程计、Cartographer SLAM 全局校正；基于 Nav2 搭建路径规划、MPPI 运动控制与行为树导航框架，针对 NUC 算力调优。',
+                '实现 Frontier 自主探索建图，RRT 前沿采样与覆盖式选点并行，按信息增益、路径代价与安全距离评分候选点，经代价地图可达性校验，并对失败目标设时效黑名单，避免重复驶向不可达区域。',
+                '设计分层故障恢复：行为树按规划 / 控制失败分级执行地图清理、原地旋转与等待，上层检测卡死后取消目标、急停并重新选点；结合生命周期管理、看门狗与 systemd 守护保障长时间稳定运行。',
+                '基于 RGB-D 目标检测实现人体识别、身份锁定与跟随避障；语音召唤融合声源定位与视觉确认，先按声源方位导航、见人后切换跟随；低电量自动回充并与建图导航互锁，经 MQTT 接入远程控制。'
             ],
             navigationExperienceStack: [
-                'Python', 'C/C++', 'ROS 2 Humble', 'Nav2', 'SLAM Toolbox', 'Cartographer 2D',
-                'RRT Frontier', 'MPPI', 'Behavior Tree', 'YOLO / TensorRT', 'RGB-D', 'Jetson Orin'
-            ],
-            stemmExperience: [
-                '负责 Stemm 家庭陪护机器人 AI Agent 系统，构建“LLM 决策 + RAG 检索 + Tool Calling + ESP32 硬件执行”的云边协同闭环。',
-                '设计 WebSocket / MQTT 流式语音链路，封装 Opus 音频、设备状态及控制指令，集成 ASR、VAD、TTS、LLM 与声纹识别，支持多轮会话、流式识别与播报、状态机切换及异常重连。',
-                '负责 RAG 知识问答与 Agent 工具体系开发，设计知识库检索、上下文拼接、Prompt 模板及工具路由，将音乐、提醒、拍照、音量调节和屏幕控制等能力封装为可调用工具。',
-                '完成 ESP32 端多模态硬件适配，接入 GC2145 摄像头、JPEG 图像上传、屏幕背光及 STS 总线舵机，实现举手、挥手、复位和拥抱等动作的 Agent 自动规划与执行。'
-            ],
-            stemmExperienceStack: [
-                'Python', 'C/C++', 'AI Agent', 'RAG', 'Prompt Engineering', 'Tool Calling',
-                'WebSocket / MQTT', 'ASR / VAD / TTS', 'Opus', 'ESP32', 'GC2145', 'STS 舵机'
+                'Python', 'C/C++', 'ROS 2', 'Nav2', 'EKF', 'Cartographer',
+                'RRT Frontier', 'MPPI', 'Behavior Tree', 'RGB-D', 'MQTT', 'NUC'
             ],
             projects: [
-                {
-                    title: 'RoboMaster 机器人自瞄系统',
-                    role: '算法组组长 / 项目负责人',
-                    period: '2022.11 - 2025.04',
-                    body: '实现装甲板识别、目标跟踪、位姿解算、弹道补偿与云台控制的完整射击链路。',
-                    alt: '搭载视觉相机、图传模块与发射机构的 RoboMaster 自瞄机器人',
-                    details: [
-                        '作为视觉组组长及项目负责人，负责 RoboMaster 自瞄系统设计与开发，完成装甲板检测、目标选择、角度解算、预测滤波及云台控制链路集成。',
-                        '基于 ROS 2 与 OpenCV 构建装甲板识别链路，通过颜色差分、形态学处理、轮廓提取、椭圆拟合与灯条匹配完成检测，并按面积、编号优先级和帧间距离评分跟踪目标。',
-                        '实现 AngleSolver，基于相机内参、畸变参数与 solvePnP / PinHole 模型计算 yaw、pitch 和距离，完成枪口偏移修正与弹道重力补偿。',
-                        '使用 Kalman Filter 预测装甲板运动状态，抑制目标跳变、短时丢失与图像抖动；通过 termios 打通 MiniPC—STM32 串口链路，传输 yaw、pitch 和发弹指令。'
-                    ],
-                    result: '与自主导航系统共同支撑两届 RoboMaster 机甲大师赛步兵对抗赛和 3V3 对抗赛多项获奖。',
-                    tags: ['C++', 'ROS 2', 'OpenCV', 'solvePnP', 'Kalman Filter', 'MiniPC / STM32'],
-                    visual: 'robomasterAutoAim',
-                    link: 'https://github.com/lizuju/notos-rm-autoaim'
-                },
                 {
                     title: 'RoboMaster 机器人自主导航',
                     role: '算法组组长 / 项目负责人',
                     period: '2022.11 - 2025.04',
-                    body: '实现激光惯性定位、点云避障、全向路径跟踪与比赛策略调度。',
-                    alt: '搭载 MID-360、图传模块与发射机构的 RoboMaster 自主导航机器人',
+                    body: '基于 ROS 2 / Nav2 设计开发哨兵全向自主导航系统，打通定位、地形避障、全向跟踪与比赛决策。',
+                    alt: '顶部装有 360° 激光雷达、大 yaw 上带双云台的 RoboMaster 哨兵机器人在训练场上行驶',
                     details: [
-                        '基于 Livox MID-360 与 Point-LIO 构建激光惯性里程计，维护定位坐标关系并完成 SLAM、PCD / 栅格地图保存和实车定位。',
-                        '集成 small_gicp 实现实时点云与先验 PCD 的全局重定位，通过地形分析链路生成近远场点云并写入局部 / 全局 Costmap。',
-                        '基于 Nav2 配置 Theta* 全局规划与 Omni PID Pursuit 全向路径跟踪，调优前视、曲率降速、速度 / 加速度和重规划参数。',
-                        '使用 BehaviorTree.CPP / BehaviorTree.ROS2 编排比赛策略，接入比赛阶段、血量、热量、弹量、RFID 与目标状态，筛选攻击位姿并发布导航目标。'
+                        '基于 MID-360 激光雷达与 IMU 融合的 Point-LIO 搭建激光 SLAM 定位，适应自旋颠簸等高动态运动；完成倾斜侧装雷达外参标定与坐标系重构；以 small_gicp 点云配准实现先验地图全局重定位。',
+                        '针对坡道被高度阈值法误判为障碍，参考 CMU Terrain Analysis 设计近 / 远场地形感知与可通行区域分析，按点云离地高度开发代价地图插件标记障碍，兼顾坡面通行与低矮障碍检测。',
+                        '针对底盘自旋时朝向剧变致 Nav2 控制器失效，设计固定朝向参考系，将速度指令转回机体系并叠加自旋；以 Theta* 任意角度路径规划与全向 Pure Pursuit 轨迹跟踪，引入自适应前视与曲率降速。',
+                        '基于 BehaviorTree.CPP 设计自主决策行为树，监测比赛阶段、血量、热量与弹量，状态不足时抢占任务回补给；进攻时以目标为圆心扇区采样候选点，经代价地图剔除不可达点后择优下发导航目标。'
                     ],
                     result: '与自瞄系统共同支撑两届 RoboMaster 机甲大师赛步兵对抗赛和 3V3 对抗赛多项获奖。',
-                    tags: ['C++', 'ROS 2', 'Livox MID-360', 'Point-LIO', 'small_gicp', 'Nav2', 'Theta*', 'Omni PID Pursuit', 'Behavior Tree'],
+                    tags: ['C++', 'ROS 2', 'Nav2', 'Point-LIO', 'small_gicp', 'Terrain Analysis', 'Theta*', 'Pure Pursuit', 'Behavior Tree'],
                     visual: 'robomasterNavigation'
+                },
+                {
+                    title: 'RoboMaster 机器人自瞄系统',
+                    role: '算法组组长 / 项目负责人',
+                    period: '2022.11 - 2025.04',
+                    body: '基于 YOLO 识别与 EKF 整车观测开发视觉自瞄系统，实现对小陀螺目标的稳定跟踪与预测打击。',
+                    alt: '工作台上的自瞄云台：工业相机紧挨发射管，对准远处亮着蓝色灯条的装甲板',
+                    details: [
+                        '基于 OpenVINO 部署 YOLO 目标检测与数字识别模型，以异步推理流水线实现实时高帧率检测；采用 PnP 位姿估计解算装甲板位置，融合 IMU 姿态完成相机—云台—世界坐标变换。',
+                        '构建 11 维整车状态扩展卡尔曼滤波（EKF），联合估计旋转中心、朝向、角速度及半径高度，实现平移与自旋复合运动的目标跟踪与运动预测；按朝向角误差关联多装甲板，设计跟踪状态机。',
+                        '迭代求解弹丸飞行时间实现弹道补偿与预测瞄准；针对高速自旋（小陀螺）目标，以偏转角与飞行时间加权评分择优击打，剔除弹道无解目标并以 5° 迟滞防抖；以 TinyMPC 模型预测控制平滑云台。',
+                        '设计多线程检测与控制指令生成架构，基于 CRC16 校验的串口 / CAN 通信协议与电控交互，经 ROS 2 向导航同步目标；修正 EKF 角速度索引导致的自旋误判，增加 IMU 数据时效校验。'
+                    ],
+                    result: '与自主导航系统共同支撑两届 RoboMaster 机甲大师赛步兵对抗赛和 3V3 对抗赛多项获奖。',
+                    tags: ['C++', 'ROS 2', 'YOLO', 'OpenVINO', 'EKF', 'PnP', 'TinyMPC', '串口 / CAN'],
+                    visual: 'robomasterAutoAim'
                 },
                 {
                     title: 'TAAC 2026 腾讯广告算法大赛',
                     role: '算法开发',
                     period: '2026.04 - 2026.05',
-                    body: '围绕广告推荐场景做转化率预测、特征工程和 AUC 优化。',
-                    alt: '推荐系统算法训练与特征工程概念图',
+                    body: 'KDD Cup 2026 UNI-REC 赛道：在亿级广告日志上统一建模多域序列与多字段特征做转化预估。',
+                    alt: '深夜实验室里的笔记本电脑屏幕：训练曲线阶梯式上升后趋于平稳，旁边的笔记本上画着模型结构草图',
                     details: [
-                        '基于 PyTorch 构建广告 CVR 预估模型，联合建模用户 / 物品稀疏特征、Dense 特征、多路行为序列和时间特征。',
-                        '完成 Parquet 数据读取、Schema 对齐、Padding、序列截断与特征处理，构建 User Sparse、Item Sparse、User Dense 及多路行为序列输入。',
-                        '引入 RankMixer NS Tokenizer、MultiSeqQueryGenerator 和 MultiSeqHyFormerBlock，并设计 Dense Group Projector 与 Gate 融合机制进行特征交互。',
-                        '加入全局时间特征并调优 Focal Loss、Step-level Validation 与 Checkpoint 选择策略，完成 35 轮实验，将 Public AUC 从 0.806617 提升至 0.830964。'
+                        '基于 HyFormer 统一架构搭建推荐模型，以 RankMixer 将 46 个用户与 14 个物品特征 token 化，与 4 域用户行为序列的 Transformer 表征深度交互，联合优化特征交叉与序列建模。',
+                        '针对用户 Dense 特征中 embedding 与统计特征语义异构、单一线性投影相互干扰，设计 Dense Group Projector 分组投影与门控融合，在不增加推理开销的前提下提升特征表征质量。',
+                        '构建日 / 周周期时间特征，补足行为序列缺失的全局时序信息；针对正负样本不平衡，以 Focal Loss 对易分样本降权，经参数扫描确定最优聚焦系数（γ = 0.25）。',
+                        '开发序列截断消融与分布分析工具，以多 seed 重复实验评估方差；完成 35 轮消融实验、排查 15 个优化方向，定位线下与榜单指标差异瓶颈；优化 checkpoint 选择策略，最终单模型满足延迟约束，Public AUC 由 0.806617 提升至 0.830964。'
                     ],
                     result: '荣获腾讯广告算法大赛第 114 名（Top 7%）。',
-                    tags: ['Python', 'PyTorch', 'Transformer', '推荐系统', 'CTR/CVR', 'AUC 优化', 'Parquet', 'Focal Loss', 'Git'],
+                    tags: ['Python', 'PyTorch', 'HyFormer', 'RankMixer', 'Transformer', '推荐系统', 'CVR 预估', 'Focal Loss'],
                     visual: 'recommender',
                     link: 'https://github.com/lizuju/TAAC-2026'
                 },
                 {
-                    title: 'YOLOv5 垃圾分类识别系统',
-                    role: '全栈开发 / 项目负责人',
-                    period: '2024.02 - 2025.03',
-                    body: '把固定分类检测升级为“特征嵌入 + 向量搜索”的可扩展识别平台。',
-                    alt: '垃圾分类识别系统产品式静物图',
-                    details: [
-                        '负责系统架构设计，将传统固定类别检测改造为“目标检测 + 语义向量检索”流程，实现检测模型与垃圾类别库解耦。',
-                        '基于 YOLOv5 完成目标定位与裁剪，结合 CLIP 提取图像 Embedding，将垃圾图像编码为高维语义向量。',
-                        '设计 Milvus 向量检索模块，基于 TopK 近邻搜索与相似度排序完成类别判定，并支持新增类别样本向量入库。',
-                        '使用 Flask 封装检测、Embedding 与向量检索接口，结合 MySQL 管理用户和记录，基于 Vue 实现图片识别、批量检测与历史管理。'
-                    ],
-                    result: '荣获传智杯全国 IT 技能大赛一等奖。',
-                    tags: ['Python', 'Flask', 'Vue', 'MySQL', 'YOLOv5', 'CLIP', 'Milvus', 'Git'],
-                    visual: 'retrieval'
-                },
-                {
                     title: '机器视觉与雷达建模货物盘点系统',
-                    role: '全栈开发 / 项目负责人',
+                    role: '算法开发 / 项目负责人',
                     period: '2023.09 - 2024.06',
-                    body: '把视觉检测、LIVO 定位建图与 Web 管理平台串成自动化盘点链路。',
-                    alt: '仓储货架上的机器视觉与雷达盘点传感器',
+                    body: '基于 ROS 研制雷达视觉融合的仓储盘点机器人，实现建图定位、自主巡检、货物识别与库存管理。',
+                    alt: '在仓库货架通道里巡检的移动机器人，立柱顶部装有 360° 激光雷达，侧面装有朝向货架的相机',
                     details: [
-                        '负责货物盘点架构设计，构建“YOLOv5 视觉检测 + LIVO 定位建图 + Web 管理平台”的前后端分离系统，实现货物识别与数量统计。',
-                        '基于 OpenCV 完成去噪、相机标定、透视矫正与 ROI 裁剪，结合 YOLOv5 实现检测、分类和异常筛查。',
-                        '基于 FAST-LIVO 构建视觉、激光雷达和 IMU 紧耦合链路，完成外参标定与时间同步，以 ESIKF 融合 IMU 与点面 / 光度残差估计 6DoF 位姿，并通过 TF 判断堆叠和遮挡。',
-                        '基于 Flask + MySQL 开发库存、盘点、告警和统计接口，使用 Vue 构建可视化平台，打通检测入库、库存更新与结果展示流程。'
+                        '基于 FAST-LIO 激光 SLAM 紧耦合融合 Mid-360 点云与 IMU 构建三维点云地图；针对货架区结构重复、长时运行定位漂移，以低频 ICP 点云配准融合高频激光惯性里程计实现全局重定位。',
+                        '将三维点云降采样投影为二维栅格地图并按车体尺寸膨胀构建代价地图，用于平面导航；全局 A* 路径规划、局部 TEB 轨迹优化满足运动学约束，实现窄通道自主巡检与动态行人避障。',
+                        '针对高层货架二维码小且倾斜、直接解码困难，经相机标定去畸变，用 YOLOv5 目标检测定位二维码与条码区域并裁剪交 ZBar 解码，形成“检测—解码”两阶段识别；结果与库存比对，异常告警。',
+                        '基于 Qt + MySQL 开发仓储管理系统客户端，封装数据库访问层，实现货物查询、识别入库、库存更新、异常告警与盘点结果可视化。'
                     ],
                     result: '荣获全国大学生创新创业能力大赛省级结项。',
-                    tags: ['Python', 'ROS', 'Flask', 'Vue', 'OpenCV', 'YOLOv5', 'FAST-LIVO', 'ESIKF', 'MySQL'],
+                    tags: ['ROS', 'FAST-LIO', 'Mid-360', 'A* / TEB', 'YOLOv5', 'ICP', 'ZBar', 'Qt', 'MySQL'],
                     visual: 'inventory'
                 }
             ],
             skills: [
                 {
-                    title: '编程语言与工程开发',
-                    body: '熟练掌握 C++ 与 Python，熟悉 STL、面向对象设计和工程化开发，具备前后端大型项目经验。',
-                    items: ['C++ / STL', 'Python', 'OOP', 'Flask', 'Vue', 'MySQL', 'RESTful API']
+                    title: '编程与工程',
+                    body: '熟练掌握 C++ / Python，熟悉 STL、多线程并发、CMake、Eigen 与 Linux 开发调试，具备 Qt、MySQL 应用开发经验；善用 Claude、Codex 等 AI 编程工具与 Git 工作流。',
+                    items: ['C++ / STL', 'Python', '多线程并发', 'CMake', 'Eigen', 'Linux', 'Qt', 'MySQL', 'Claude / Codex', 'Git']
                 },
                 {
-                    title: 'AI 编程开发',
-                    body: '使用 Codex、Claude Code 与 LangChain 进行大型项目开发、开源二开移植、测试调试和 Git 协作。',
-                    items: ['Codex', 'Claude Code', 'LangChain', '开源二开', '测试调试', 'Git 工作流']
+                    title: '具身智能',
+                    body: '熟悉 Pinocchio / CasADi 逆运动学与 Dex Retargeting 灵巧手重定向，掌握 VR 机械臂遥操作、LeRobot 数据采集、ACT / Rectified Flow 模仿学习、DAgger 数据闭环与真机部署及 Isaac Sim。',
+                    items: ['Pinocchio / CasADi', 'Dex Retargeting', 'VR 遥操作', 'LeRobot', 'ACT', 'Rectified Flow', 'DAgger', 'Isaac Sim']
                 },
                 {
-                    title: '导航与路径规划',
-                    body: '熟悉 ROS 2 Humble 与 Nav2，掌握建图定位、前沿探索、全局 / 局部规划、全向跟踪和导航恢复。',
-                    items: ['ROS 2 Humble', 'Nav2', 'Point-LIO', 'SLAM Toolbox', 'Cartographer 2D', 'small_gicp', 'RRT Frontier', 'Theta*', 'MPPI', 'Omni PID Pursuit', 'Behavior Tree', 'Costmap']
+                    title: 'SLAM 与导航',
+                    body: '熟悉 ROS 2 / Nav2，掌握 Point-LIO、FAST-LIO、Cartographer 激光 SLAM、点云处理与 GICP 重定位；熟悉 A*、RRT、Theta*、MPPI、TEB 路径规划、运动控制、代价地图与行为树。',
+                    items: ['ROS 2', 'Nav2', 'Point-LIO', 'FAST-LIO', 'Cartographer', 'GICP', 'A*', 'RRT', 'Theta*', 'MPPI', 'TEB', 'Costmap', 'Behavior Tree']
                 },
                 {
-                    title: '计算机视觉',
-                    body: '熟练使用 OpenCV，具备 YOLO 推理部署、图像预处理、PnP 位姿解算与工业相机标定经验。',
-                    items: ['OpenCV', 'YOLO', 'TensorRT', 'OpenVINO', '图像预处理', 'PnP 位姿解算', '工业相机', '相机标定']
+                    title: '状态估计与控制',
+                    body: '掌握卡尔曼滤波（EKF / KF）多传感器融合、时间同步与目标运动估计，熟悉 PnP 位姿解算、坐标变换与外参标定，具备弹道解算、PID 与 MPC 控制经验。',
+                    items: ['EKF / KF', '多传感器融合', '时间同步', 'PnP 位姿解算', '坐标变换', '外参标定', '弹道解算', 'PID', 'MPC']
                 },
                 {
-                    title: '传感器与机器人开发',
-                    body: '掌握多传感器接入、ROS 2 通信、TF2、串口联调和 Jetson / NUC / 树莓派等平台部署。',
-                    items: ['LiDAR', 'IMU', '里程计', 'RGB-D', 'LaserScan', 'PointCloud2', 'OccupancyGrid', 'TF2', 'ROS 2 Topic / Service / Action', 'MiniPC / STM32', 'Jetson / NUC / Raspberry Pi', 'Arduino']
+                    title: '视觉与深度学习',
+                    body: '熟练使用 OpenCV 与 PyTorch，掌握 YOLO 目标检测、ORB-SLAM3 与 Transformer 建模，涉及推荐算法 CTR / CVR 预估；熟悉 TensorRT、OpenVINO、ONNX 模型部署与推理加速。',
+                    items: ['OpenCV', 'PyTorch', 'YOLO', 'ORB-SLAM3', 'Transformer', 'CTR / CVR', 'TensorRT', 'OpenVINO', 'ONNX']
+                },
+                {
+                    title: '硬件与通信',
+                    body: '掌握 LiDAR、IMU、RGB-D 与工业相机接入标定，熟悉串口 / CAN 与 CRC 协议、MQTT 通信，具备 MiniPC—STM32 联调及 Jetson、NUC 部署经验。',
+                    items: ['LiDAR', 'IMU', 'RGB-D', '工业相机', '串口 / CAN', 'CRC', 'MQTT', 'MiniPC / STM32', 'Jetson', 'NUC']
                 }
             ],
             modeling: [
                 '2025 美国大学生数学建模竞赛全球 M 奖一等奖（Top 5%）',
                 '2024 广东省大学生数学建模竞赛省级一等奖（Top 5%）',
-                '2024 年 APMCM 亚太地区大学生数学建模竞赛省级一等奖',
                 '2024 “华数杯”全国数学建模竞赛国家级二等奖',
-                '2024 “中国电机工程学会杯”电工杯数学建模竞赛国家级三等奖'
+                '2024 “中国电机工程学会杯”电工杯数学建模竞赛国家级三等奖',
+                '2024 年 APMCM 亚太地区大学生数学建模竞赛省级一等奖'
             ],
             robotics: [
                 'RoboMaster 2023 步兵对抗赛省级二等奖',
@@ -1698,23 +1687,24 @@
             navContact: 'Contact',
             heroName: 'Gavin Lizuju',
             heroTitle: ['Intelligent Systems', 'Vision Algorithms', 'Robotics Development'],
-            heroSummary: 'Autonomous navigation, AI agents, recommender models and visual perception in working robotic systems.',
+            heroSummary: 'Embodied AI, autonomous navigation, recommender models and visual perception in working robotic systems.',
             heroPrimary: 'View experience',
             heroSecondary: 'Contact',
-            heroTags: ['ROS 2', 'AI Agent', 'Computer Vision', 'Robotics'],
-            briefAgentLabel: 'Agent loop',
-            briefAgentValue: 'Voice, retrieval, tool calls and hardware actions',
+            heroTags: ['ROS 2', 'Embodied AI', 'Computer Vision', 'Robotics'],
+            briefEmbodiedLabel: 'Embodied manipulation',
+            briefEmbodiedValue: 'Teleoperation, data collection, imitation learning and on-device deployment',
             briefVisionLabel: 'Robot perception',
             briefVisionValue: 'LiDAR, RGB-D, object detection and localization',
             briefProductLabel: 'Navigation and action',
-            briefProductValue: 'Mapping, planning, dynamic avoidance and device actions',
+            briefProductValue: 'Mapping, exploration, path planning and fault recovery',
+            heroImageAlt: 'A dual-arm humanoid robot pulls the lever of a soft-serve machine with its dexterous hand while its gripper holds the paper cup',
             signalRole: 'Current focus',
-            signalTitle: 'ROS 2 Navigation and the Stemm Home Companion Robot',
-            signalStack: 'ROS 2 / Nav2 / Jetson Orin / ESP32',
+            signalTitle: 'Unitree R1 Bimanual Imitation Learning and a Home Companion Navigation Robot',
+            signalStack: 'LeRobot / ACT / Isaac Sim / ROS 2 / Nav2',
             metricRank: 'CS program ranking',
             metricScholarship: 'National Scholarships',
             metricAwards: 'Awards and innovation results',
-            metricFocus: 'Autonomous navigation, agent interaction and research',
+            metricFocus: 'Embodied AI, autonomous navigation and research',
             methodKicker: 'Method',
             methodTitle: 'Turning complex systems into shippable work',
             methodBody: 'Clarify first, distill the path, ship the loop, then harden and polish.',
@@ -1723,22 +1713,22 @@
             experienceKicker: 'Experience',
             experienceTitle: 'Closing the loop across perception, decisions and motion',
             experienceCompany: 'Guangdong South China Tiger Technology Co., Ltd.',
-            experienceRole: 'Core Algorithm Developer',
-            navigationExperienceTitle: 'ROS 2 Robot Navigation Development',
-            navigationExperienceBody: 'Developed an intelligent mobile base for home companionship with autonomous mapping and navigation, visual human following, voice summoning, dynamic obstacle avoidance and automatic recharging.',
-            stemmExperienceTitle: 'Stemm Home Companion Robot',
-            stemmExperienceBody: 'Built a multimodal home companion robot integrating voice conversation, visual understanding and affective computing.',
+            experienceRole: 'Robotics Algorithm Developer',
+            r1ExperienceTitle: 'Unitree R1 Ice-Cream Robot',
+            r1ExperienceBody: 'Built teleoperation, data collection, imitation learning and on-device deployment on the Unitree R1-A7 (O6 dexterous hand on the left, Dex1-1 gripper on the right) for a long-horizon bimanual task: grasp a cup, turn, pull the lever for ice cream and set the cup down.',
+            navigationExperienceTitle: 'Home Companion Navigation Robot',
+            navigationExperienceBody: 'Developed an intelligent mobile base for home companionship with autonomous exploration and mapping, navigation, human following, voice summoning and automatic recharging.',
             experienceDetailLabel: 'View full scope',
+            r1MapTeleop: 'Teleoperation',
+            r1MapData: 'Data collection',
+            r1MapPolicy: 'Imitation learning',
+            r1MapDeploy: 'On-device deployment',
             navigationMapMapping: 'Mapping',
             navigationMapExploration: 'Frontier exploration',
             navigationMapPlanning: 'Path planning',
             navigationMapFollowing: 'Follow and dock',
-            stemmMapVoice: 'Voice input',
-            stemmMapReasoning: 'Model inference',
-            stemmMapTools: 'Tool calling',
-            stemmMapDevice: 'Hardware action',
             projectsKicker: 'Selected work',
-            projectsTitle: 'Five representative projects',
+            projectsTitle: 'Four representative projects',
             projectDetailLabel: 'Show technical details',
             projectGitHub: 'View GitHub',
             publicationsKicker: 'Research',
@@ -1775,7 +1765,7 @@
             contactCopied: 'Copied: ',
             contactCopyFailed: 'Could not copy. Select and copy the contact details above.',
             resumeDownload: 'Download resume PDF',
-            resumeDetails: 'Chinese · 5 pages · 577 KB',
+            resumeDetails: 'Chinese · 4 pages · 599 KB',
             footerName: 'Gavin Lizuju / Portfolio',
             footerTop: 'Back to top',
             methods: [
@@ -1805,143 +1795,131 @@
                     body: 'Use typography, spacing, motion and browser regression to move the experience from usable to dependable.'
                 }
             ],
+            r1Experience: [
+                'Developed Vision Pro teleoperation for both arms, using Pinocchio + CasADi optimization-based inverse kinematics to suppress elbow drift and Dex Retargeting to map dexterous-hand motion; removed real-time control jitter to hold a stable 40 Hz control loop with stream-loss recovery.',
+                'Built a multi-camera data collection system with time synchronization and causal alignment across hosts to counter clock drift, dropping invalid frames to keep the data clean; assembled a LeRobot imitation-learning dataset with 4 cameras and 24-dimensional actions, using HG-DAgger human-in-the-loop collection for corrective data.',
+                'Replaced the ACT decoder with a Rectified Flow generative action head that integrates 10 steps into 80-step action chunks, ran Real-Time Chunking inference and compared it with Temporal Ensemble on the robot; trained with EMA, learning-rate warm-up, cosine annealing and data augmentation, and fixed a mixed-precision inference issue to cut latency from 46 ms to 17 ms.',
+                'The long-horizon task stalled at the dispensing stage, so added a phase-conditioned policy, task-progress prediction and lever-release detection, lifting the success rate to 98%; built a loop of on-robot evaluation, failure attribution, DAgger collection and retraining; modeled the robot in Isaac Sim and deployed on-device through ONNX + TensorRT.'
+            ],
+            r1ExperienceStack: [
+                'Python', 'Vision Pro', 'Pinocchio', 'CasADi', 'Dex Retargeting', 'LeRobot',
+                'HG-DAgger', 'ACT', 'Rectified Flow', 'Isaac Sim', 'ONNX', 'TensorRT'
+            ],
             navigationExperience: [
-                'Fused LiDAR, wheel odometry and IMU data through Cartographer 2D / SLAM Toolbox, maintained the map → odom_combined → base_footprint TF chain, and delivered map storage, localization, navigation and return-to-base behavior.',
-                'Implemented RRT Frontier Exploration and Coverage Frontier selection using OccupancyGrid reachability search, frontier clustering and candidate scoring, with global and local Costmap filtering for obstacles and unreachable goals.',
-                'Configured Nav2 Planner, MPPI Controller and Behavior Trees for Jetson Orin, then used LaserScan, TF and Action Feedback for stuck detection, Costmap clearing, Spin / Wait recovery and zero-velocity locking.',
-                'Built YOLO TensorRT + RGB-D human detection, identity locking and range estimation, combining visual PD / Nav2 for following and avoidance while integrating microphone-array awake_angle, ROS 2 Service / Action, MQTT and infrared docking.'
+                'Fused LiDAR, wheel odometry and IMU for multi-sensor localization, with an EKF producing continuous odometry and Cartographer SLAM providing global correction; built Nav2 path planning, MPPI motion control and a behavior-tree navigation framework tuned for the NUC.',
+                'Implemented frontier-based autonomous exploration and mapping, running RRT frontier sampling alongside coverage-based selection, scoring candidates by information gain, path cost and safety distance, checking costmap reachability, and blacklisting failed goals for a time to avoid driving back to unreachable areas.',
+                'Designed layered fault recovery: the behavior tree escalates through costmap clearing, in-place rotation and waiting for planning or control failures, while a supervisor detects stalls, cancels the goal, stops and picks a new one; lifecycle management, watchdogs and systemd keep it running reliably for long periods.',
+                'Used RGB-D detection for person recognition, identity locking and following with avoidance; voice summoning fuses sound-source localization with visual confirmation, heading toward the sound and switching to following once the person is seen; low-battery docking is interlocked with mapping and navigation, with remote control over MQTT.'
             ],
             navigationExperienceStack: [
-                'Python', 'C/C++', 'ROS 2 Humble', 'Nav2', 'SLAM Toolbox', 'Cartographer 2D',
-                'RRT Frontier', 'MPPI', 'Behavior Tree', 'YOLO / TensorRT', 'RGB-D', 'Jetson Orin'
-            ],
-            stemmExperience: [
-                'Developed the Stemm home companion robot AI Agent with a cloud-edge loop across LLM decisions, RAG retrieval, tool calling and ESP32 hardware execution.',
-                'Designed WebSocket / MQTT streaming voice communication around Opus audio, device state and control commands, integrating ASR, VAD, TTS, LLM and speaker recognition for multi-turn sessions, streaming playback and reconnect handling.',
-                'Built RAG knowledge and Agent tools around retrieval, context assembly, Prompt templates and tool routing, exposing music, reminders, photography, volume and display control as callable capabilities.',
-                'Adapted ESP32 multimodal hardware with a GC2145 camera, JPEG image upload, screen backlight and STS bus servos, enabling Agent-planned hand raising, waving, reset and hugging motions.'
-            ],
-            stemmExperienceStack: [
-                'Python', 'C/C++', 'AI Agent', 'RAG', 'Prompt Engineering', 'Tool Calling',
-                'WebSocket / MQTT', 'ASR / VAD / TTS', 'Opus', 'ESP32', 'GC2145', 'STS Servos'
+                'Python', 'C/C++', 'ROS 2', 'Nav2', 'EKF', 'Cartographer',
+                'RRT Frontier', 'MPPI', 'Behavior Tree', 'RGB-D', 'MQTT', 'NUC'
             ],
             projects: [
-                {
-                    title: 'RoboMaster Robot Auto-Aim System',
-                    role: 'Algorithm Team Lead / Project Lead',
-                    period: '2022.11 - 2025.04',
-                    body: 'An end-to-end firing pipeline spanning armor detection, target tracking, pose solving, ballistic compensation and gimbal control.',
-                    alt: 'RoboMaster auto-aim robot with vision camera, video transmitter and launcher',
-                    details: [
-                        'Led the vision team and the RoboMaster auto-aim system design, integrating armor detection, target selection, angle solving, predictive filtering and gimbal control.',
-                        'Built an ROS 2 and OpenCV armor-recognition pipeline using color differencing, morphology, contours, ellipse fitting and light-bar matching, then scored targets by area, priority and inter-frame distance.',
-                        'Implemented AngleSolver with camera intrinsics, distortion parameters and solvePnP / PinHole models for yaw, pitch and range, including muzzle offset and ballistic gravity compensation.',
-                        'Applied Kalman Filter motion prediction to suppress target jumps, brief loss and image vibration, then connected MiniPC to STM32 through termios for yaw, pitch and firing commands.'
-                    ],
-                    result: 'Together with the navigation system, supported multiple awards across two seasons of RoboMaster infantry combat and 3V3 competitions.',
-                    tags: ['C++', 'ROS 2', 'OpenCV', 'solvePnP', 'Kalman Filter', 'MiniPC / STM32'],
-                    visual: 'robomasterAutoAim',
-                    link: 'https://github.com/lizuju/notos-rm-autoaim'
-                },
                 {
                     title: 'RoboMaster Robot Autonomous Navigation',
                     role: 'Algorithm Team Lead / Project Lead',
                     period: '2022.11 - 2025.04',
-                    body: 'LiDAR-inertial localization, point-cloud avoidance, omnidirectional path tracking and match strategy orchestration.',
-                    alt: 'RoboMaster autonomous navigation robot with MID-360, video transmitter and launcher',
+                    body: 'An omnidirectional sentry navigation system on ROS 2 / Nav2, spanning localization, terrain-aware avoidance, omnidirectional tracking and match decisions.',
+                    alt: 'RoboMaster sentry robot with a 360° lidar on top and twin gimbals on its yaw platform, driving across a practice field',
                     details: [
-                        'Built LiDAR-inertial odometry from Livox MID-360 and Point-LIO, maintained localization frames, and delivered SLAM, PCD / occupancy-map storage and vehicle localization.',
-                        'Integrated small_gicp for global relocalization against prior PCD maps, then generated near- and far-field terrain point clouds for local and global Costmaps.',
-                        'Configured Nav2 Theta* global planning and Omni PID Pursuit omnidirectional tracking, tuning lookahead, curvature slowdown, speed / acceleration and replanning parameters.',
-                        'Orchestrated match navigation with BehaviorTree.CPP / BehaviorTree.ROS2, integrating match phase, health, heat, ammunition, RFID and target states to select attack poses and issue navigation goals.'
+                        'Built LiDAR SLAM localization with Point-LIO fusing the MID-360 and IMU, robust to spinning and bumpy high-dynamic motion; calibrated the tilted side-mounted LiDAR and rebuilt the frame tree, then used small_gicp registration for global relocalization against a prior map.',
+                        'Height thresholds misread ramps as obstacles, so designed near- and far-field terrain perception and traversability analysis after CMU Terrain Analysis, with a costmap plugin that marks obstacles by height above ground to handle both slopes and low obstacles.',
+                        'Chassis spin swung the heading and broke the Nav2 controller, so designed a fixed-heading reference frame that maps velocity commands back to the body frame with spin added; paired Theta* any-angle planning with omnidirectional Pure Pursuit tracking, adaptive lookahead and curvature slowdown.',
+                        'Designed a BehaviorTree.CPP decision tree that monitors match phase, health, heat and ammunition and preempts tasks to resupply when low; when attacking, it samples candidate points in sectors around the target, drops unreachable ones on the costmap and sends the best navigation goal.'
                     ],
                     result: 'Together with the auto-aim system, supported multiple awards across two seasons of RoboMaster infantry combat and 3V3 competitions.',
-                    tags: ['C++', 'ROS 2', 'Livox MID-360', 'Point-LIO', 'small_gicp', 'Nav2', 'Theta*', 'Omni PID Pursuit', 'Behavior Tree'],
+                    tags: ['C++', 'ROS 2', 'Nav2', 'Point-LIO', 'small_gicp', 'Terrain Analysis', 'Theta*', 'Pure Pursuit', 'Behavior Tree'],
                     visual: 'robomasterNavigation'
+                },
+                {
+                    title: 'RoboMaster Robot Auto-Aim System',
+                    role: 'Algorithm Team Lead / Project Lead',
+                    period: '2022.11 - 2025.04',
+                    body: 'A vision auto-aim system built on YOLO detection and whole-robot EKF observation that tracks and predicts spinning targets reliably.',
+                    alt: 'Auto-aim gimbal on a workbench: an industrial camera beside the launcher, aimed at an armor plate with blue light bars',
+                    details: [
+                        'Deployed YOLO object-detection and digit-recognition models with OpenVINO in an asynchronous inference pipeline for real-time, high-frame-rate detection; solved armor positions with PnP and fused IMU attitude for camera–gimbal–world transforms.',
+                        'Built an 11-dimensional whole-robot extended Kalman filter (EKF) that jointly estimates rotation center, heading, angular velocity, radius and height, tracking and predicting combined translation and spin; associated armor plates by heading error and designed a tracking state machine.',
+                        'Iteratively solved projectile flight time for ballistic compensation and predictive aiming; against fast-spinning targets, scored plates by deflection angle and flight time, dropped targets without a ballistic solution and added 5° hysteresis against jitter; smoothed the gimbal with TinyMPC model predictive control.',
+                        'Designed a multithreaded detection and command-generation architecture with a CRC16-checked serial / CAN protocol to the control boards and ROS 2 target sharing with navigation; fixed a spin misdetection caused by a wrong EKF angular-velocity index and added IMU data freshness checks.'
+                    ],
+                    result: 'Together with the navigation system, supported multiple awards across two seasons of RoboMaster infantry combat and 3V3 competitions.',
+                    tags: ['C++', 'ROS 2', 'YOLO', 'OpenVINO', 'EKF', 'PnP', 'TinyMPC', 'Serial / CAN'],
+                    visual: 'robomasterAutoAim'
                 },
                 {
                     title: 'TAAC 2026 Tencent Advertising Algorithm Competition',
                     role: 'Algorithm Developer',
                     period: '2026.04 - 2026.05',
-                    body: 'Conversion-rate prediction, feature engineering and AUC optimization for advertising recommendation.',
-                    alt: 'Concept visual for recommender-system training and feature engineering',
+                    body: 'KDD Cup 2026 UNI-REC track: conversion prediction on billion-scale ad logs, modeling multi-domain sequences and multi-field features in one model.',
+                    alt: 'Laptop screen in a lab at night showing a training curve that climbs in steps and levels off, next to a notebook with model sketches',
                     details: [
-                        'Built a PyTorch advertising CVR model over user / item sparse features, dense features, multiple behavior sequences and time features.',
-                        'Implemented Parquet ingestion, Schema alignment, Padding, sequence truncation and feature processing for User Sparse, Item Sparse, User Dense and multi-sequence inputs.',
-                        'Introduced RankMixer NS Tokenizer, MultiSeqQueryGenerator and MultiSeqHyFormerBlock, then designed Dense Group Projector and Gate fusion for feature interaction.',
-                        'Added global time features and tuned Focal Loss, Step-level Validation and Checkpoint selection across 35 experiments, raising Public AUC from 0.806617 to 0.830964.'
+                        'Built the recommender on the unified HyFormer architecture, tokenizing 46 user and 14 item features with RankMixer and letting them interact deeply with Transformer representations of 4-domain user behavior sequences, jointly optimizing feature crossing and sequence modeling.',
+                        'User dense features mixed embeddings with statistical features, so a single linear projection made them interfere; designed a Dense Group Projector with grouped projections and gated fusion that improves representations at no extra inference cost.',
+                        'Added daily and weekly periodic time features to supply the global temporal signal missing from behavior sequences; used Focal Loss to down-weight easy samples under class imbalance and chose the focusing parameter (γ = 0.25) by sweep.',
+                        'Built sequence-truncation ablation and distribution analysis tools and measured variance with multi-seed repeats; ran 35 ablations across 15 optimization directions to find the gap between offline and leaderboard metrics, refined checkpoint selection, and kept a single model within the latency limit while raising Public AUC from 0.806617 to 0.830964.'
                     ],
                     result: 'Ranked 114th in the Tencent Advertising Algorithm Competition, Top 7%.',
-                    tags: ['Python', 'PyTorch', 'Transformer', 'Recommender Systems', 'CTR/CVR', 'AUC Tuning', 'Parquet', 'Focal Loss', 'Git'],
+                    tags: ['Python', 'PyTorch', 'HyFormer', 'RankMixer', 'Transformer', 'Recommender Systems', 'CVR Prediction', 'Focal Loss'],
                     visual: 'recommender',
                     link: 'https://github.com/lizuju/TAAC-2026'
                 },
                 {
-                    title: 'YOLOv5 Garbage Classification System',
-                    role: 'Full-stack Developer / Project Lead',
-                    period: '2024.02 - 2025.03',
-                    body: 'An extensible recognition platform using feature embeddings and vector search.',
-                    alt: 'Product-style still life for garbage classification recognition',
-                    details: [
-                        'Redesigned a fixed-class detector as an object-detection plus semantic-vector retrieval pipeline, decoupling the detection model from the garbage category library.',
-                        'Used YOLOv5 for localization and cropping, then encoded images as high-dimensional semantic embeddings with CLIP.',
-                        'Built Milvus TopK nearest-neighbor search and similarity ranking for category decisions while supporting new categories through sample-vector insertion.',
-                        'Exposed detection, embedding and retrieval APIs with Flask, managed users and records in MySQL, and built image recognition, batch detection and history views in Vue.'
-                    ],
-                    result: 'Won first prize in the national Chuanzhi Cup IT Skills Competition.',
-                    tags: ['Python', 'Flask', 'Vue', 'MySQL', 'YOLOv5', 'CLIP', 'Milvus', 'Git'],
-                    visual: 'retrieval'
-                },
-                {
                     title: 'Machine Vision and Radar Inventory System',
-                    role: 'Full-stack Developer / Project Lead',
+                    role: 'Algorithm Developer / Project Lead',
                     period: '2023.09 - 2024.06',
-                    body: 'An automated inventory loop connecting visual detection, LIVO localization and a web management platform.',
-                    alt: 'Machine-vision and radar inventory sensors mounted on warehouse shelving',
+                    body: 'A ROS-based warehouse inventory robot fusing LiDAR and vision for mapping, localization, autonomous patrol, item recognition and stock management.',
+                    alt: 'Mobile robot patrolling a warehouse aisle, with a 360° lidar on top of its mast and a camera facing the shelves',
                     details: [
-                        'Designed a separated frontend-backend inventory system combining YOLOv5 visual detection, LIVO localization and mapping, and a web management platform for item recognition and counting.',
-                        'Used OpenCV for denoising, camera calibration, perspective correction and ROI cropping, then applied YOLOv5 for detection, classification and anomaly screening.',
-                        'Built a tightly coupled FAST-LIVO pipeline across vision, LiDAR and IMU, completing extrinsic calibration and time synchronization while using ESIKF to fuse IMU, point-plane and photometric residuals for 6DoF pose, then used TF for stacking and occlusion checks.',
-                        'Built inventory, audit, alert and analytics APIs with Flask + MySQL plus a Vue interface, connecting detection ingestion, stock updates and result presentation.'
+                        'Built 3D point-cloud maps with tightly coupled FAST-LIO LiDAR SLAM over Mid-360 points and IMU; to counter repetitive shelf structure and long-run drift, fused low-rate ICP registration with high-rate LiDAR-inertial odometry for global relocalization.',
+                        'Downsampled and projected the 3D cloud into a 2D occupancy grid inflated by the vehicle footprint for planar navigation; combined global A* planning with local TEB trajectory optimization under kinematic constraints for narrow-aisle patrol and dynamic pedestrian avoidance.',
+                        'QR codes on high shelves were small and tilted, so after calibration and undistortion, used YOLOv5 to locate QR and barcode regions and cropped them for ZBar decoding in a two-stage detect-then-decode pipeline; compared results with the inventory and raised alerts on mismatches.',
+                        'Developed a Qt + MySQL warehouse management client with a database access layer for item lookup, recognition-based intake, stock updates, alerts and audit result visualization.'
                     ],
                     result: 'Completed as a provincial-level National College Innovation and Entrepreneurship project.',
-                    tags: ['Python', 'ROS', 'Flask', 'Vue', 'OpenCV', 'YOLOv5', 'FAST-LIVO', 'ESIKF', 'MySQL'],
+                    tags: ['ROS', 'FAST-LIO', 'Mid-360', 'A* / TEB', 'YOLOv5', 'ICP', 'ZBar', 'Qt', 'MySQL'],
                     visual: 'inventory'
                 }
             ],
             skills: [
                 {
                     title: 'Programming and Engineering',
-                    body: 'Strong C++ and Python foundations with STL, object-oriented design, engineering practices and large full-stack project experience.',
-                    items: ['C++ / STL', 'Python', 'OOP', 'Flask', 'Vue', 'MySQL', 'RESTful API']
+                    body: 'Strong C++ / Python with STL, multithreading, CMake, Eigen and Linux development and debugging, plus Qt and MySQL application experience; fluent with AI coding tools such as Claude and Codex and with Git workflows.',
+                    items: ['C++ / STL', 'Python', 'Multithreading', 'CMake', 'Eigen', 'Linux', 'Qt', 'MySQL', 'Claude / Codex', 'Git']
                 },
                 {
-                    title: 'AI Coding Development',
-                    body: 'Codex, Claude Code and LangChain for large project development, open-source adaptation, testing, debugging and Git collaboration.',
-                    items: ['Codex', 'Claude Code', 'LangChain', 'Open-source Adaptation', 'Testing and Debugging', 'Git Workflow']
+                    title: 'Embodied AI',
+                    body: 'Pinocchio / CasADi inverse kinematics and Dex Retargeting for dexterous hands, VR arm teleoperation, LeRobot data collection, ACT / Rectified Flow imitation learning, DAgger data loops, on-robot deployment and Isaac Sim.',
+                    items: ['Pinocchio / CasADi', 'Dex Retargeting', 'VR Teleoperation', 'LeRobot', 'ACT', 'Rectified Flow', 'DAgger', 'Isaac Sim']
                 },
                 {
-                    title: 'Navigation and Path Planning',
-                    body: 'ROS 2 Humble and Nav2 across mapping, localization, frontier exploration, global / local planning, omnidirectional tracking and navigation recovery.',
-                    items: ['ROS 2 Humble', 'Nav2', 'Point-LIO', 'SLAM Toolbox', 'Cartographer 2D', 'small_gicp', 'RRT Frontier', 'Theta*', 'MPPI', 'Omni PID Pursuit', 'Behavior Tree', 'Costmap']
+                    title: 'SLAM and Navigation',
+                    body: 'ROS 2 / Nav2 with Point-LIO, FAST-LIO and Cartographer LiDAR SLAM, point-cloud processing and GICP relocalization; A*, RRT, Theta*, MPPI and TEB planning, motion control, costmaps and behavior trees.',
+                    items: ['ROS 2', 'Nav2', 'Point-LIO', 'FAST-LIO', 'Cartographer', 'GICP', 'A*', 'RRT', 'Theta*', 'MPPI', 'TEB', 'Costmap', 'Behavior Tree']
                 },
                 {
-                    title: 'Computer Vision',
-                    body: 'OpenCV with YOLO deployment, image preprocessing, PnP pose solving and industrial-camera calibration.',
-                    items: ['OpenCV', 'YOLO', 'TensorRT', 'OpenVINO', 'Image Preprocessing', 'PnP Pose Solving', 'Industrial Cameras', 'Camera Calibration']
+                    title: 'State Estimation and Control',
+                    body: 'Kalman filtering (EKF / KF) for multi-sensor fusion, time synchronization and target motion estimation; PnP pose solving, coordinate transforms and extrinsic calibration; ballistic solving, PID and MPC control.',
+                    items: ['EKF / KF', 'Multi-sensor Fusion', 'Time Sync', 'PnP Pose Solving', 'Coordinate Transforms', 'Extrinsic Calibration', 'Ballistics', 'PID', 'MPC']
                 },
                 {
-                    title: 'Sensors and Robotics Development',
-                    body: 'Multisensor integration, ROS 2 communication, TF2, serial integration and deployment across Jetson, NUC and Raspberry Pi platforms.',
-                    items: ['LiDAR', 'IMU', 'Odometry', 'RGB-D', 'LaserScan', 'PointCloud2', 'OccupancyGrid', 'TF2', 'ROS 2 Topic / Service / Action', 'MiniPC / STM32', 'Jetson / NUC / Raspberry Pi', 'Arduino']
+                    title: 'Vision and Deep Learning',
+                    body: 'OpenCV and PyTorch with YOLO detection, ORB-SLAM3 and Transformer modeling, including CTR / CVR prediction for recommendation; TensorRT, OpenVINO and ONNX deployment and inference acceleration.',
+                    items: ['OpenCV', 'PyTorch', 'YOLO', 'ORB-SLAM3', 'Transformer', 'CTR / CVR', 'TensorRT', 'OpenVINO', 'ONNX']
+                },
+                {
+                    title: 'Hardware and Communication',
+                    body: 'LiDAR, IMU, RGB-D and industrial camera integration and calibration; serial / CAN with CRC protocols and MQTT; MiniPC–STM32 integration and deployment on Jetson and NUC.',
+                    items: ['LiDAR', 'IMU', 'RGB-D', 'Industrial Cameras', 'Serial / CAN', 'CRC', 'MQTT', 'MiniPC / STM32', 'Jetson', 'NUC']
                 }
             ],
             modeling: [
                 '2025 MCM Meritorious Winner, Top 5%',
                 '2024 Guangdong Mathematical Modeling Provincial First Prize, Top 5%',
-                '2024 APMCM Asia-Pacific Mathematical Contest in Modeling Provincial First Prize',
                 '2024 Huashu Cup National Mathematical Modeling Second Prize',
-                '2024 CSEE Cup Electrical Engineering Mathematical Modeling National Third Prize'
+                '2024 CSEE Cup Electrical Engineering Mathematical Modeling National Third Prize',
+                '2024 APMCM Asia-Pacific Mathematical Contest in Modeling Provincial First Prize'
             ],
             robotics: [
                 'RoboMaster 2023 Infantry Combat Provincial Second Prize',
