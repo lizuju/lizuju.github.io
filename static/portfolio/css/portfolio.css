@@ -136,47 +136,41 @@
 
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.85fr);
-    gap: 34px;
-    align-items: start;
-    padding-top: 42px;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 0.9fr);
+    gap: 40px;
+    align-items: center;
+    padding-top: 48px;
+    padding-bottom: 44px;
 }
 
-.hero-name,
 .section-heading > p,
 .education-line > div:first-child > p,
 .contact-copy > p {
     margin: 0 0 8px;
-    color: var(--visited);
+    color: var(--muted);
     font: 700 13px/1.2 var(--font-system);
     text-transform: uppercase;
 }
 
 .hero h1 {
-    margin: 0 0 22px;
-    color: #242424;
-    font: 700 52px/0.95 var(--font-heading);
+    margin: 0 0 20px;
+    color: #1d1d1d;
+    font: 700 60px/1 var(--font-heading);
 }
 
-/* Each part of the title stays on one line while it fits, so a narrow screen breaks the title at
-   the separator; a part wider than the screen still wraps at its own spaces. */
+/* The title is a two-line lockup at every width; a line wider than the screen wraps at its spaces. */
 .hero h1 span {
-    display: inline-block;
-    max-width: 100%;
-}
-
-.hero h1 span:not(:last-child)::after {
-    content: "·";
-    margin: 0 0.22em;
+    display: block;
 }
 
 .hero-summary {
-    max-width: 720px;
-    margin: 0 0 18px;
-    font-size: 17px;
+    max-width: 30em;
+    margin: 0 0 28px;
+    color: #333;
+    font-size: 18px;
+    line-height: 1.6;
 }
 
-.hero-tags,
 .stack-strip,
 .tags,
 .skill-items,
@@ -186,47 +180,16 @@
     gap: 5px;
 }
 
-.hero-tags span,
 .stack-strip span,
 .tags span,
 .skill-items span,
 .education-honors span {
     display: inline-block;
-    padding: 2px 7px;
-    border: 1px solid #777;
-    border-top-color: #fff;
-    border-left-color: #fff;
-    color: #222;
-    background: #d8d8d8;
-    font: 11px/1.35 var(--font-system);
-}
-
-.hero-brief {
-    display: grid;
-    margin: 22px 0;
-    border-top: 2px solid #333;
-    border-bottom: 2px solid #333;
-}
-
-.hero-brief > div {
-    display: grid;
-    grid-template-columns: 105px minmax(0, 1fr);
-    gap: 12px;
-    padding: 7px 4px;
-    border-bottom: 1px dotted #777;
-}
-
-.hero-brief > div:last-child {
-    border-bottom: 0;
-}
-
-.hero-brief span {
-    color: var(--muted);
-    font: 12px/1.4 var(--font-system);
-}
-
-.hero-brief strong {
-    font-weight: 700;
+    padding: 1px 6px;
+    border: 1px solid #c4c1b0;
+    color: #3d3d38;
+    background: #f1efe4;
+    font: 11px/1.45 var(--font-system);
 }
 
 .hero-actions {
@@ -288,7 +251,7 @@
 
 .metric {
     min-width: 0;
-    padding: 16px 15px;
+    padding: 18px 20px;
     border-right: 1px solid #777;
     background: #f6f4e9;
 }
@@ -299,12 +262,12 @@
 
 .metric > span {
     display: block;
-    color: #202020;
-    font: 700 25px/1 var(--font-heading);
+    color: #1d1d1d;
+    font: 700 32px/1 var(--font-heading);
 }
 
 .metric p {
-    margin: 5px 0 0;
+    margin: 7px 0 0;
     color: #555;
     font: 11px/1.35 var(--font-system);
 }
@@ -454,13 +417,7 @@ details[open] > .retro-button::before {
 
 .skill-card h3 {
     margin: 4px 0 2px;
-    font: 700 20px/1.1 var(--font-heading);
-}
-
-.skill-card p {
-    margin: 7px 0 0;
-    color: #444;
-    font-size: 14px;
+    font: 700 19px/1.15 var(--font-heading);
 }
 
 .experience-list {
@@ -528,26 +485,64 @@ details[open] > .retro-button::before {
     margin-bottom: 7px;
 }
 
+/* Each job's footer bar, attached under its card: results where the job has numbers, otherwise the
+   system's stages in order. */
 .system-map {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 16px;
-    border-top: 1px solid #555;
-    border-left: 1px solid #555;
+    border: 1px solid #777;
+    border-top: 0;
+    background: #efeddf;
 }
 
 .system-map > div {
+    position: relative;
     display: grid;
+    align-content: start;
     gap: 4px;
-    padding: 12px;
-    border-right: 1px solid #555;
-    border-bottom: 1px solid #555;
-    background: #e6e4d8;
+    min-width: 0;
+    padding: 12px 16px;
+    border-right: 1px solid #cfccbb;
+}
+
+.system-map > div:last-child {
+    border-right: 0;
 }
 
 .system-map span {
     color: #555;
-    font: 11px/1 var(--font-system);
+    font: 11px/1.35 var(--font-system);
+}
+
+.system-map--results strong {
+    color: #1d1d1d;
+    font: 700 26px/1 var(--font-heading);
+}
+
+.system-map--flow > div {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+}
+
+.system-map--flow strong {
+    font: 700 14px/1.3 var(--font-system);
+}
+
+/* The arrow sits on the border before each stage, hanging off the stage's left edge so it never
+   widens the bar. */
+.system-map--flow > div + div::before {
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    z-index: 1;
+    width: 12px;
+    content: "›";
+    color: #777;
+    background: #efeddf;
+    font: 700 16px/1 var(--font-system);
+    text-align: center;
+    transform: translateY(-50%);
 }
 
 .project-list {
@@ -593,12 +588,14 @@ details[open] > .retro-button::before {
 
 .project-role {
     display: block;
-    color: var(--visited);
+    color: var(--muted);
+    font: 700 12px/1.4 var(--font-system);
 }
 
 .result-line {
-    padding-top: 10px;
-    border-top: 1px dotted #777;
+    margin: 12px 0 0;
+    padding: 1px 0 1px 10px;
+    border-left: 3px solid var(--title-blue);
     font-weight: 700;
 }
 
@@ -638,7 +635,7 @@ details[open] > .retro-button::before {
 }
 
 .publication-meta strong {
-    color: var(--visited);
+    color: #333;
 }
 
 .publication-proof {
@@ -647,12 +644,16 @@ details[open] > .retro-button::before {
     font-weight: 700;
 }
 
+.skill-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .skill-card {
     background: #f7f6ee;
 }
 
 .skill-items {
-    margin-top: 12px;
+    margin-top: 10px;
 }
 
 .award-columns > div {
@@ -663,7 +664,7 @@ details[open] > .retro-button::before {
     margin: 0 0 10px;
     padding-bottom: 5px;
     border-bottom: 2px solid #333;
-    font: 700 22px/1.1 var(--font-heading);
+    font: 700 19px/1.15 var(--font-heading);
 }
 
 .award-columns ul {
@@ -672,13 +673,43 @@ details[open] > .retro-button::before {
 }
 
 .award-columns li {
-    margin-bottom: 7px;
+    margin-bottom: 6px;
+    font-size: 15px;
 }
+
+.award-columns[data-awards-collapsed] li:nth-child(n + 4) {
+    display: none;
+}
+
+.awards-toggle {
+    margin-top: 16px;
+}
+
+.awards-toggle::before {
+    display: inline-block;
+    width: 16px;
+    margin-right: 6px;
+    content: "+";
+    text-align: center;
+}
+
+.awards-toggle[aria-expanded="true"]::before {
+    content: "-";
+}
+
+.awards-toggle[aria-expanded="true"] {
+    border-style: inset;
+}
+
 
 .education-line {
     display: grid;
-    grid-template-columns: minmax(190px, 0.65fr) minmax(0, 1.35fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: 24px 48px;
+}
+
+.education-line h2 {
+    font-size: 27px;
 }
 
 .education-content > p {
@@ -687,23 +718,25 @@ details[open] > .retro-button::before {
 
 .contact {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
-    gap: 24px;
+    grid-template-columns: 1fr;
+    gap: 14px;
     background: #ffffdf;
 }
 
 .contact-links {
     display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-content: start;
-    border-top: 1px solid #555;
+    border-top: 2px solid #333;
+    border-bottom: 1px solid #777;
 }
 
 .contact-item {
     display: grid;
+    align-content: start;
     min-width: 0;
     gap: 5px;
-    padding: 12px 4px;
-    border-bottom: 1px solid #777;
+    padding: 14px 16px 14px 0;
 }
 
 .contact-label {
@@ -758,8 +791,9 @@ details[open] > .retro-button::before {
 }
 
 .contact-feedback {
+    grid-column: 1 / -1;
     min-height: 1.5em;
-    margin: 8px 4px 0;
+    margin: 0 0 8px;
     overflow-wrap: anywhere;
 }
 
@@ -805,6 +839,11 @@ details[open] > .retro-button::before {
     .project-media img {
         min-height: 0;
         aspect-ratio: 16 / 8;
+    }
+
+    .skill-grid,
+    .contact-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -899,12 +938,12 @@ details[open] > .retro-button::before {
         padding-top: 30px;
     }
 
-    .hero h1 {
-        font-size: 44px;
+    .hero {
+        padding-bottom: 30px;
     }
 
-    .hero-brief > div {
-        grid-template-columns: 92px minmax(0, 1fr);
+    .hero h1 {
+        font-size: 46px;
     }
 
     .metrics {
@@ -961,11 +1000,6 @@ details[open] > .retro-button::before {
         font-size: 15px;
     }
 
-    .hero-brief > div {
-        grid-template-columns: 1fr;
-        gap: 2px;
-    }
-
     .hero-actions {
         gap: 12px;
     }
@@ -977,7 +1011,31 @@ details[open] > .retro-button::before {
     }
 
     .system-map {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .system-map > div:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .system-map > div:nth-child(-n + 2) {
+        border-bottom: 1px solid #cfccbb;
+    }
+
+    .system-map--flow > div::before {
+        display: none;
+    }
+
+    .metric > span {
+        font-size: 28px;
+    }
+
+    .contact-links {
         grid-template-columns: 1fr;
+    }
+
+    .contact-item {
+        border-bottom: 1px solid #cfccbb;
     }
 
     .project-media img {

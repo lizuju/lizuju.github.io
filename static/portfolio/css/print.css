@@ -52,4 +52,14 @@
     .skill-card {
         break-inside: avoid;
     }
+
+    /* Paper gets every award, folded or not. The section id outranks the screen rule that folds them
+       (.award-columns[data-awards-collapsed] li:nth-child(n + 4)). */
+    #awards .award-columns li {
+        display: list-item;
+    }
+
+    .awards-toggle {
+        display: none;
+    }
 }

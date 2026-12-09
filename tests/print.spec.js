@@ -16,6 +16,10 @@ test('prints the complete homepage without desktop windows or scroll clipping', 
     await expect(page.locator('[data-window-drag]')).toBeHidden();
     await expect(page.locator('[data-window-menubar]').first()).toBeHidden();
     await expect(page.locator('#contact')).toBeVisible();
+    await expect(page.locator('.award-columns')).toHaveAttribute('data-awards-collapsed', '');
+    const awardItems = page.locator('.award-columns li');
+    await expect(awardItems.filter({ visible: true })).toHaveCount(await awardItems.count());
+    await expect(page.locator('[data-awards-toggle]')).toBeHidden();
 
     const layout = await page.evaluate(() => {
         const scroll = document.querySelector('[data-window-scroll]');
