@@ -18,7 +18,15 @@ test('renders the complete bilingual portfolio without school name or overflow',
     await expect(page.locator('[data-window-drag]')).toContainText('李祖钜 Gavin - 个人主页');
     await expect(page.locator('.desktop-taskbar')).toBeVisible();
     await expect(page.locator('[data-app-window]')).toBeVisible();
-    await expect(page.locator('h1')).toContainText('智能系统');
+    await expect(page.locator('h1 span')).toHaveText(['具身智能', '机器人算法']);
+    await expect(page.locator('[data-app-window] > .address-toolbar .address-field')).toHaveText('https://lizuju.github.io/portfolio/');
+    const resumeButton = page.locator('.hero-actions > a').first();
+    await expect(resumeButton).toHaveClass(/retro-button--primary/);
+    await expect(resumeButton).toHaveText('下载简历 PDF');
+    await expect(resumeButton).toHaveAttribute('href', /^assets\/li-zuju-resume\.pdf\?v=/);
+    await expect(resumeButton).toHaveAttribute('download', '李祖钜简历.pdf');
+    await expect(page.locator('#method')).toHaveCount(0);
+    await expect(page.locator('.section-heading h2, .contact-copy h2')).toHaveText(['工作经历', '项目', '论文', '技能', '荣誉', '联系']);
     await expect(page.locator('.experience-row')).toHaveCount(2);
     await expect(page.locator('.detail-drawer')).toHaveCount(2);
     await expect(page.locator('.project-card')).toHaveCount(4);
@@ -27,7 +35,6 @@ test('renders the complete bilingual portfolio without school name or overflow',
     await expect(page.locator('.project-media img').nth(1)).toHaveAttribute('src', 'assets/project-robomaster-autoaim.jpg');
     await expect(page.locator('.project-media img').nth(3)).toHaveAttribute('src', 'assets/project-inventory.jpg');
     await expect(page.locator('.publication-card')).toHaveCount(2);
-    await expect(page.locator('.method-step')).toHaveCount(5);
     await expect(page.locator('.skill-card')).toHaveCount(6);
     await expect(page.locator('.award-columns > div')).toHaveCount(4);
     await expect(page.locator('.education-honors span')).toHaveCount(6);
@@ -155,7 +162,8 @@ test('supports language, navigation, and expandable details', async ({ page, isM
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(taskbarLanguageButton).toHaveText('中');
     await expect(languageButton).toHaveText('中文');
-    await expect(page.locator('h1')).toContainText('Intelligent Systems');
+    await expect(page.locator('h1 span')).toHaveText(['Embodied AI', 'Robotics Algorithms']);
+    await expect(page.locator('.section-heading h2, .contact-copy h2')).toHaveText(['Experience', 'Projects', 'Publications', 'Skills', 'Awards', 'Contact']);
     await expect(minimizeButton).toHaveAttribute('aria-label', 'Minimize window');
     await expect(closeButton).toHaveAttribute('title', 'Close window');
     await expect(page.locator('.project-card')).toHaveCount(4);
@@ -165,7 +173,7 @@ test('supports language, navigation, and expandable details', async ({ page, isM
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
     await expect(taskbarLanguageButton).toHaveText('EN');
 
-    await page.locator('.primary-action').click();
+    await page.locator('[data-hero-experience]').click();
     await expect(page).toHaveURL(/#experience$/);
     const experienceDrawers = page.locator('.detail-drawer');
     await experienceDrawers.nth(0).locator('summary').click();

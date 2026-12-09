@@ -108,6 +108,15 @@ body.direct-portfolio .direct-return-button {
     }
 }
 
+/* Phones, held either way: the homepage window drops its menu and address bars so the page gets
+   the room. Their commands stay reachable from the desktop icons and the page's own menu. */
+@media (max-width: 560px), (pointer: coarse) and (max-height: 560px) {
+    .app-window[data-app-window] > .window-menubar,
+    .app-window[data-app-window] > .address-toolbar {
+        display: none;
+    }
+}
+
 /* Narrow or short screens, phones in either orientation among them: icons start nearer the top
    on a tighter row pitch, and still fill each column down to the recycle bin before wrapping into
    the next, as on a full-size desktop. They never scroll inside a box. */

@@ -134,29 +134,6 @@
         }
     }
 
-    function renderMethods(methods) {
-        const container = document.querySelector('[data-methods]');
-        if (!container) return;
-
-        container.replaceChildren();
-        methods.forEach((method, index) => {
-            const step = document.createElement('article');
-            step.className = 'method-step';
-
-            const number = document.createElement('span');
-            number.textContent = String(index + 1).padStart(2, '0');
-            const title = document.createElement('h3');
-            title.textContent = method.title;
-            const label = document.createElement('strong');
-            label.textContent = method.label;
-            const body = document.createElement('p');
-            body.textContent = method.body;
-
-            step.append(number, title, label, body);
-            container.append(step);
-        });
-    }
-
     function renderSkills(skills) {
         const container = document.querySelector('[data-skills]');
         if (!container) return;
@@ -215,7 +192,7 @@
         const windowScroll = document.querySelector('[data-window-scroll]');
         const projectCards = [...document.querySelectorAll('[data-projects] > .project-card')];
         const openDetails = projectCards.map((card) => card.querySelector('details').open);
-        const anchorSelector = '.page-shell .page-main > section, .method-step, .project-card, .project-body > *, .project-details summary, .project-details[open] li, .skill-card';
+        const anchorSelector = '.page-shell .page-main > section, .project-card, .project-body > *, .project-details summary, .project-details[open] li, .skill-card';
         const anchorCandidates = [...document.querySelectorAll(anchorSelector)];
         const viewportTop = windowScroll.getBoundingClientRect().top + windowScroll.clientTop
             + (windowScroll.closest('[data-app-window]').clientWidth <= 900 ? document.querySelector('.site-header').offsetHeight : 0);
@@ -277,7 +254,6 @@
         renderList('innovation', copy.innovation);
         renderList('otherAwards', copy.otherAwards);
         renderList('educationHighlights', copy.educationHighlights);
-        renderMethods(copy.methods);
         renderProjects(copy.projects, openDetails);
         renderSkills(copy.skills);
 
