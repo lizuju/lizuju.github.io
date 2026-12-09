@@ -158,8 +158,16 @@
     font: 700 52px/0.95 var(--font-heading);
 }
 
+/* Each part of the title stays on one line while it fits, so a narrow screen breaks the title at
+   the separator; a part wider than the screen still wraps at its own spaces. */
 .hero h1 span {
-    display: block;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.hero h1 span:not(:last-child)::after {
+    content: "·";
+    margin: 0 0.22em;
 }
 
 .hero-summary {
@@ -224,23 +232,15 @@
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 18px;
 }
 
-.primary-action,
 .secondary-action,
 .project-link {
     color: #0000ee;
     font-weight: 700;
     text-decoration: underline;
-}
-
-.primary-action::before {
-    content: "[ ";
-}
-
-.primary-action::after {
-    content: " ]";
 }
 
 .hero-visual {
@@ -363,6 +363,13 @@
     filter: none;
 }
 
+.retro-button--primary {
+    min-height: 36px;
+    padding: 7px 16px 7px 12px;
+    box-shadow: 0 0 0 1px #000;
+    font-size: 14px;
+}
+
 .retro-button:active,
 details[open] > .retro-button {
     border-style: inset;
@@ -389,6 +396,37 @@ details[open] > .retro-button::before {
     content: "-";
 }
 
+.retro-button-icon--download {
+    position: relative;
+    box-sizing: border-box;
+    height: 14px;
+    border-bottom: 2px solid #111;
+    vertical-align: -2px;
+}
+
+/* A down arrow over a tray. */
+.retro-button-icon--download::before {
+    position: absolute;
+    top: 0;
+    left: 6px;
+    width: 4px;
+    height: 6px;
+    content: "";
+    background: #111;
+}
+
+.retro-button-icon--download::after {
+    position: absolute;
+    top: 6px;
+    left: 3px;
+    width: 0;
+    height: 0;
+    content: "";
+    border-top: 5px solid #111;
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+}
+
 .retro-button-icon--folder {
     position: relative;
     height: 12px;
@@ -409,68 +447,16 @@ details[open] > .retro-button::before {
     background: #f5da6b;
 }
 
-.method-layout {
-    display: grid;
-    grid-template-columns: minmax(230px, 0.7fr) minmax(0, 1.3fr);
-    gap: 24px;
-}
-
-.method-copy {
-    align-self: start;
-    padding: 14px;
-    border: 1px solid #777;
-    background: #ffffdf;
-}
-
-.method-copy > p {
-    margin: 0 0 16px;
-}
-
-.method-proof {
-    display: grid;
-    gap: 3px;
-    padding-top: 10px;
-    border-top: 1px dashed #666;
-}
-
-.method-proof span {
-    color: #555;
-    font: 11px/1.2 var(--font-system);
-    text-transform: uppercase;
-}
-
-.method-steps {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid #777;
-    border-left: 1px solid #777;
-}
-
-.method-step {
-    min-width: 0;
-    padding: 13px;
-    border-right: 1px solid #777;
-    border-bottom: 1px solid #777;
-    background: #fff;
-}
-
-.method-step > span,
 .skill-card > span {
     color: #666;
     font: 11px/1 var(--font-system);
 }
 
-.method-step h3,
 .skill-card h3 {
     margin: 4px 0 2px;
     font: 700 20px/1.1 var(--font-heading);
 }
 
-.method-step strong {
-    color: var(--visited);
-}
-
-.method-step p,
 .skill-card p {
     margin: 7px 0 0;
     color: #444;
@@ -933,7 +919,6 @@ details[open] > .retro-button::before {
         border-bottom: 1px solid #777;
     }
 
-    .method-layout,
     .education-line,
     .contact {
         grid-template-columns: 1fr;
@@ -991,7 +976,6 @@ details[open] > .retro-button::before {
         font-size: 27px;
     }
 
-    .method-steps,
     .system-map {
         grid-template-columns: 1fr;
     }

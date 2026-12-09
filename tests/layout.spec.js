@@ -99,7 +99,7 @@ test('keeps homepage text readable when resizing its window on a wide desktop', 
             const layout = await page.evaluate(() => {
                 const scroll = document.querySelector('[data-window-scroll]');
                 const content = scroll.getBoundingClientRect();
-                const blocks = [...scroll.querySelectorAll('.section, .hero-copy, .hero-visual, .project-card, .method-step, .skill-card, .contact-item')];
+                const blocks = [...scroll.querySelectorAll('.section, .hero-copy, .hero-visual, .project-card, .skill-card, .contact-item')];
                 const titleLines = [...scroll.querySelectorAll('.hero h1 span')];
                 return {
                     fits: scroll.scrollWidth <= scroll.clientWidth + 1,
