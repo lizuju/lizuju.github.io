@@ -52,4 +52,13 @@
     .skill-card {
         break-inside: avoid;
     }
+
+    /* Paper gets every award, folded or not. */
+    .award-columns[data-awards-collapsed] li {
+        display: list-item;
+    }
+
+    .awards-toggle {
+        display: none;
+    }
 }

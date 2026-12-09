@@ -426,7 +426,6 @@
         <div class="page-main">
             <section class="hero section" aria-labelledby="hero-title">
                 <div class="hero-copy reveal">
-                    <p class="hero-name" data-i18n="heroName">李祖钜 Gavin</p>
                     <h1 id="hero-title" data-i18n-lines="heroTitle">
                         <span>具身智能</span>
                         <span>机器人算法</span>
@@ -434,21 +433,6 @@
                     <p class="hero-summary" data-i18n="heroSummary">
                         在真机上做双臂模仿学习、自主导航与视觉感知，从数据采集一直做到端侧部署。
                     </p>
-                    <div class="hero-tags" data-list="heroTags"></div>
-                    <div class="hero-brief" aria-label="Profile highlights">
-                        <div>
-                            <span data-i18n="briefEmbodiedLabel">具身操作</span>
-                            <strong data-i18n="briefEmbodiedValue">遥操作、数据采集、模仿学习到端侧部署</strong>
-                        </div>
-                        <div>
-                            <span data-i18n="briefVisionLabel">机器人感知</span>
-                            <strong data-i18n="briefVisionValue">LiDAR、RGB-D、目标检测与定位</strong>
-                        </div>
-                        <div>
-                            <span data-i18n="briefProductLabel">导航与执行</span>
-                            <strong data-i18n="briefProductValue">建图定位、自主探索、路径规划与故障恢复</strong>
-                        </div>
-                    </div>
                     <div class="hero-actions">
                         <a class="retro-button retro-button--primary" href="assets/li-zuju-resume.pdf?v=__ASSET_VERSION__"
                             download="李祖钜简历.pdf" data-resume-download><span class="retro-button-icon retro-button-icon--download"
@@ -476,20 +460,20 @@
 
             <section class="metrics section" aria-label="Highlights">
                 <div class="metric reveal">
+                    <span>98%</span>
+                    <p data-i18n="metricSuccess">双臂长时序任务成功率</p>
+                </div>
+                <div class="metric reveal">
                     <span>3/219</span>
                     <p data-i18n="metricRank">计算机专业综合排名</p>
                 </div>
                 <div class="metric reveal">
-                    <span>2x</span>
+                    <span>2×</span>
                     <p data-i18n="metricScholarship">国家奖学金</p>
                 </div>
                 <div class="metric reveal">
                     <span>30+</span>
                     <p data-i18n="metricAwards">竞赛与创新项目荣誉</p>
-                </div>
-                <div class="metric reveal">
-                    <span>2026</span>
-                    <p data-i18n="metricFocus">具身智能、自主导航与论文研究</p>
                 </div>
             </section>
 
@@ -518,22 +502,22 @@
                                 </details>
                             </div>
                         </article>
-                        <div class="system-map reveal" aria-label="Unitree R1 imitation learning flow">
+                        <div class="system-map system-map--results reveal" aria-label="Unitree R1 results">
                             <div>
-                                <span>01</span>
-                                <strong data-i18n="r1MapTeleop">遥操作</strong>
+                                <strong>98%</strong>
+                                <span data-i18n="r1ResultSuccess">长时序任务成功率</span>
                             </div>
                             <div>
-                                <span>02</span>
-                                <strong data-i18n="r1MapData">数据采集</strong>
+                                <strong>17 ms</strong>
+                                <span data-i18n="r1ResultLatency">推理时延，原 46 ms</span>
                             </div>
                             <div>
-                                <span>03</span>
-                                <strong data-i18n="r1MapPolicy">模仿学习</strong>
+                                <strong>40 Hz</strong>
+                                <span data-i18n="r1ResultControl">遥操作控制闭环</span>
                             </div>
                             <div>
-                                <span>04</span>
-                                <strong data-i18n="r1MapDeploy">端侧部署</strong>
+                                <strong data-i18n="r1ResultDataValue">24 维</strong>
+                                <span data-i18n="r1ResultData">动作，4 路相机采集</span>
                             </div>
                         </div>
                     </div>
@@ -556,7 +540,7 @@
                                 </details>
                             </div>
                         </article>
-                        <div class="system-map reveal" aria-label="ROS 2 navigation system flow">
+                        <div class="system-map system-map--flow reveal" aria-label="ROS 2 navigation system flow">
                             <div>
                                 <span>01</span>
                                 <strong data-i18n="navigationMapMapping">建图定位</strong>
@@ -625,7 +609,7 @@
                         <span class="retro-button-icon retro-button-icon--folder" aria-hidden="true"></span><span data-i18n="awardsCertificates">查看奖状</span>
                     </a>
                 </div>
-                <div class="award-columns reveal">
+                <div class="award-columns reveal" id="award-columns" data-awards-collapsed>
                     <div>
                         <h3 data-i18n="awardModelingTitle">数学建模</h3>
                         <ul data-list="modeling"></ul>
@@ -643,6 +627,8 @@
                         <ul data-list="otherAwards"></ul>
                     </div>
                 </div>
+                <button class="retro-button awards-toggle" type="button" data-awards-toggle aria-expanded="false"
+                    aria-controls="award-columns">展开全部荣誉</button>
             </section>
 
             <section class="section education" id="education" aria-labelledby="education-title">

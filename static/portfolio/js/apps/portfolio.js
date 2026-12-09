@@ -7,7 +7,6 @@
     function renderList(name, items) {
         document.querySelectorAll(`[data-list="${name}"]`).forEach((container) => {
             const tagList = [
-                'heroTags',
                 'r1ExperienceStack',
                 'navigationExperienceStack',
                 'educationHighlights'
@@ -112,7 +111,7 @@
             const result = document.createElement('p');
             result.className = 'result-line';
             result.textContent = project.result;
-            body.append(meta, title, role, description, tags, detailsDrawer, result);
+            body.append(meta, title, role, result, description, tags, detailsDrawer);
 
             if (project.link) {
                 const link = document.createElement('a');
@@ -134,6 +133,14 @@
         }
     }
 
+    // The awards list opens on the first few items of each group; the button names what it will do.
+    function renderAwardsToggle() {
+        const button = document.querySelector('[data-awards-toggle]');
+        if (!button) return;
+        const copy = t();
+        button.textContent = button.getAttribute('aria-expanded') === 'true' ? copy.awardsShowLess : copy.awardsShowAll;
+    }
+
     function renderSkills(skills) {
         const container = document.querySelector('[data-skills]');
         if (!container) return;
@@ -147,8 +154,6 @@
             number.textContent = String(index + 1).padStart(2, '0');
             const title = document.createElement('h3');
             title.textContent = skill.title;
-            const body = document.createElement('p');
-            body.textContent = skill.body;
             const items = document.createElement('div');
             items.className = 'skill-items';
             skill.items.forEach((item) => {
@@ -156,7 +161,7 @@
                 tag.textContent = item;
                 items.append(tag);
             });
-            card.append(number, title, body, items);
+            card.append(number, title, items);
             container.append(card);
         });
     }
@@ -248,7 +253,6 @@
         renderList('r1ExperienceStack', copy.r1ExperienceStack);
         renderList('navigationExperience', copy.navigationExperience);
         renderList('navigationExperienceStack', copy.navigationExperienceStack);
-        renderList('heroTags', copy.heroTags);
         renderList('modeling', copy.modeling);
         renderList('robotics', copy.robotics);
         renderList('innovation', copy.innovation);
@@ -256,6 +260,7 @@
         renderList('educationHighlights', copy.educationHighlights);
         renderProjects(copy.projects, openDetails);
         renderSkills(copy.skills);
+        renderAwardsToggle();
 
         if (readingAnchorIndex >= 0) {
             const restoredAnchor = document.querySelectorAll(anchorSelector)[readingAnchorIndex];
@@ -424,6 +429,15 @@
         });
         window.addEventListener('portfolio-language-change', () => {
             contactFeedback.textContent = '';
+        });
+
+        document.querySelector('[data-awards-toggle]')?.addEventListener('click', (event) => {
+            const button = event.currentTarget;
+            const columns = document.getElementById(button.getAttribute('aria-controls'));
+            const expanded = button.getAttribute('aria-expanded') !== 'true';
+            button.setAttribute('aria-expanded', String(expanded));
+            columns?.toggleAttribute('data-awards-collapsed', !expanded);
+            renderAwardsToggle();
         });
     }
 
