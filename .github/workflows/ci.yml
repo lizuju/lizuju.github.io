@@ -33,7 +33,10 @@ jobs:
             cloudflare/sync/package-lock.json
       - name: Install sync dependencies
         run: npm ci --prefer-offline --no-audit
+      # Advisories can appear at any time, so only pull requests stop on them; on main the step
+      # still reports the failure without holding back a deploy the pull request already checked.
       - name: Audit sync dependencies
+        continue-on-error: ${{ github.event_name == 'push' }}
         run: npm audit --audit-level=moderate
       - name: Install client encryption dependencies
         run: npm ci --prefix ../.. --prefer-offline --no-audit
@@ -107,6 +110,7 @@ jobs:
           retention-days: 7
 
       - name: Audit dependencies
+        continue-on-error: ${{ github.event_name == 'push' }}
         run: npm audit --audit-level=moderate
 
       - name: Build production site

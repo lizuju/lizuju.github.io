@@ -73,5 +73,8 @@
         "@types/three": "^0.138.0",
         "open": "^11.0.4",
         "webpack-dev-middleware": "^8.6.1"
+    },
+    "overrides": {
+        "css-what": "8.1.0"
     }
 }
