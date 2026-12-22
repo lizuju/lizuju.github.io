@@ -504,6 +504,7 @@ test('exposes crawlable SEO metadata', async ({ page, request, isMobile }) => {
 
     const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     expect(schema['@type']).toBe('ProfilePage');
+    expect(schema.url).toBe('https://lizuju.github.io/');
     expect(schema.mainEntity.name).toBe('李祖钜');
     expect(schema.mainEntity.sameAs).toContain('https://github.com/lizuju');
 
@@ -526,9 +527,13 @@ test('exposes crawlable SEO metadata', async ({ page, request, isMobile }) => {
     expect(sitemap.ok()).toBe(true);
     const sitemapText = await sitemap.text();
     expect(sitemapText).toContain('<loc>https://lizuju.github.io/</loc>');
+    expect(sitemapText).toContain('<loc>https://lizuju.github.io/portfolio/</loc>');
     expect(sitemapText).toContain(`<lastmod>${buildMetadata.lastModified}</lastmod>`);
 
+    // The homepage holds the readable text, so it has to be indexable under its own address.
     await page.goto('/portfolio/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://lizuju.github.io/portfolio/');
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://lizuju.github.io/portfolio/');
     await expect(page.locator('link[href^="css/main.css"]')).toHaveAttribute(
         'href',
         `css/main.css?v=${buildMetadata.assetVersion}`
@@ -537,7 +542,7 @@ test('exposes crawlable SEO metadata', async ({ page, request, isMobile }) => {
         await expect(script).toHaveAttribute('src', new RegExp(`\\?v=${buildMetadata.assetVersion}$`));
     }
     const portfolioSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-    expect(portfolioSchema).toEqual(schema);
+    expect(portfolioSchema).toEqual({ ...schema, url: 'https://lizuju.github.io/portfolio/' });
     await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '../site.webmanifest');
 });
 

@@ -1,7 +1,6 @@
 {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "url": "https://lizuju.github.io/",
     "name": "李祖钜 Gavin Portfolio",
     "description": "李祖钜 Gavin Lizuju 的个人主页，聚焦具身智能、ROS 2 自主导航、SLAM、计算机视觉、机器人开发与推荐算法。",
     "inLanguage": ["zh-CN", "en"],

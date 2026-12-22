@@ -9,7 +9,8 @@ const TrimGeneratedTextPlugin = require('./trim-generated-text-plugin');
 const rootDirectory = path.resolve(__dirname, '..');
 const buildMetadata = createBuildMetadata(rootDirectory);
 const profileSchemaPath = path.resolve(rootDirectory, 'src/profile-schema.json');
-const readProfileSchema = () => JSON.stringify(JSON.parse(fs.readFileSync(profileSchemaPath, 'utf8')));
+// Each page describes itself: the schema's url must match that page's canonical link.
+const readProfileSchema = (url) => JSON.stringify({ ...JSON.parse(fs.readFileSync(profileSchemaPath, 'utf8')), url });
 const syncWindowsPath = path.resolve(rootDirectory, 'src/sync-windows.html');
 const projectWindowsPath = path.resolve(rootDirectory, 'src/project-windows.html');
 const syncOrigin = new URL(require('../static/portfolio/sync-config.json').apiBase).origin;
@@ -96,7 +97,7 @@ module.exports = {
                             .replace('__PROJECT_WINDOWS__', () => fs.readFileSync(projectWindowsPath, 'utf8'))
                             .replaceAll('__ASSET_VERSION__', buildMetadata.assetVersion)
                             .replace('__CONTENT_SECURITY_POLICY__', contentSecurityPolicy)
-                            .replace('__PROFILE_SCHEMA__', readProfileSchema);
+                            .replace('__PROFILE_SCHEMA__', () => readProfileSchema('https://lizuju.github.io/portfolio/'));
                     }
                     if (absolutePath.endsWith('sitemap.xml')) {
                         return content
@@ -113,7 +114,7 @@ module.exports = {
                 .readFileSync(path.resolve(__dirname, '../src/index.html'), 'utf8')
                 .replaceAll('__ASSET_VERSION__', buildMetadata.assetVersion)
                 .replace('__CONTENT_SECURITY_POLICY__', contentSecurityPolicy)
-                .replace('__PROFILE_SCHEMA__', readProfileSchema),
+                .replace('__PROFILE_SCHEMA__', () => readProfileSchema('https://lizuju.github.io/')),
             minify: {
                 collapseWhitespace: true,
                 minifyCSS: true,
