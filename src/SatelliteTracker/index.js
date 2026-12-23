@@ -193,7 +193,7 @@ function initializeScene() {
     scene.add(earth);
 
     new THREE.TextureLoader().load(
-        'assets/satellite-tracker/earth-blue-marble.jpg',
+        `${window.GavinDesktop.assetRoot}assets/satellite-tracker/earth-blue-marble.jpg`,
         (texture) => {
             texture.encoding = THREE.sRGBEncoding;
             earthMaterial.map = texture;

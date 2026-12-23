@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { apiBase } = require('../static/portfolio/sync-config.json');
 
-for (const path of ['/', '/portfolio/']) {
+for (const path of ['/', '/portfolio/', '/en/']) {
     test(`CSP protects ${path} against injected scripts and unexpected destinations`, async ({ page }) => {
         await page.addInitScript(() => {
             window.policyViolations = [];

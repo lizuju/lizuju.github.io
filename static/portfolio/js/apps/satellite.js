@@ -23,7 +23,7 @@
                 const mainScript = Array.from(document.scripts).find((script) => script.src.includes('/main.js'));
                 const version = mainScript ? new URL(mainScript.src).search : '';
                 const script = document.createElement('script');
-                const source = new URL(`js/satellite-tracker.js${version}`, document.baseURI);
+                const source = new URL(`${desktopApi.assetRoot}js/satellite-tracker.js${version}`, document.baseURI);
                 // Removed scripts can keep downloading in Chromium; retries need a fresh request.
                 if (satelliteLoadAttempt) source.searchParams.set('retry', String(satelliteLoadAttempt));
                 satelliteLoadAttempt++;

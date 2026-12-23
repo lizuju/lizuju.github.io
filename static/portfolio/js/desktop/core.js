@@ -42,12 +42,16 @@
         }
     }
 
-    let currentLang = normalizeLanguage(readStoredLanguage());
+    // /en/ is the English page's own address, so it always opens in English. /portfolio/ opens in
+    // the language the visitor chose last.
+    let currentLang = document.documentElement.lang === 'en' ? 'en' : normalizeLanguage(readStoredLanguage());
 
     // Shared state and helpers for the desktop scripts. Each app module adds a setup function to
     // GavinDesktop.apps; main.js creates the window manager and sets the apps up in order.
     window.GavinDesktop = {
         apps: {},
+        // Path from this page to /portfolio/, where the desktop's files live. Empty on /portfolio/ itself.
+        assetRoot: document.body.dataset.assetRoot || '',
         getLanguage: () => currentLang,
         setLanguage(lang) {
             currentLang = normalizeLanguage(lang);

@@ -219,7 +219,7 @@ import { ProjectImageCache } from './project-image-cache.js';
         });
         const loadVideo = () => {
             if (video.hasAttribute('src')) return;
-            video.poster = 'assets/music-portfolio/poster.webp';
+            video.poster = `${desktopApi.assetRoot}assets/music-portfolio/poster.webp`;
             video.preload = 'metadata';
             video.src = video.dataset.videoSrc;
         };

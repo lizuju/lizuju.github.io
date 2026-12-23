@@ -21,12 +21,13 @@ module.exports = merge(
                 compiler.hooks.thisCompilation.tap('ReloadPages', (compilation) => {
                     compilation.fileDependencies.add(path.resolve(__dirname, '../src/index.html'));
                     compilation.fileDependencies.add(path.resolve(__dirname, '../src/profile-schema.json'));
+                    compilation.fileDependencies.add(path.resolve(__dirname, '../src/profile-schema.en.json'));
                     compilation.hooks.processAssets.tap({
                         name: 'ReloadPages',
                         stage: webpack.Compilation.PROCESS_ASSETS_STAGE_SUMMARIZE
                     }, () => {
                         compilation.emitAsset('dev-reload.js', new webpack.sources.RawSource(reloadScript));
-                        for (const name of ['index.html', 'portfolio/index.html', 'chat/index.html', 'honors/index.html']) {
+                        for (const name of ['index.html', 'portfolio/index.html', 'en/index.html', 'chat/index.html', 'honors/index.html']) {
                             const html = compilation.getAsset(name).source.source().toString();
                             compilation.updateAsset(name, new webpack.sources.RawSource(
                                 html.replace('</body>', '<script src="/dev-reload.js"></script></body>')

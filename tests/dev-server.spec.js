@@ -48,7 +48,7 @@ test('serves development pages and reloads them when static assets or the shell 
             });
         });
 
-        for (const route of ['/', '/portfolio/']) {
+        for (const route of ['/', '/portfolio/', '/en/']) {
             const response = await page.request.get(`${address}${route}`);
             expect(response.status()).toBe(200);
             const html = await response.text();

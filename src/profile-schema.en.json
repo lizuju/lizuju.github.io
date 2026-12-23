@@ -1,0 +1,15 @@
+{
+    "name": "Gavin Lizuju Portfolio",
+    "description": "Portfolio of Gavin Lizuju: embodied AI, ROS 2 autonomous navigation, SLAM, computer vision, robotics development and recommendation algorithms.",
+    "inLanguage": "en",
+    "mainEntity": {
+        "name": "Gavin Lizuju",
+        "alternateName": ["李祖钜", "Gavin", "Lizuju"],
+        "award": [
+            "Two National Scholarships",
+            "2025 MCM Meritorious Winner",
+            "2024 Chuanzhi Cup National IT Skills Competition First Prize",
+            "2024 National Software Testing Competition First Prize"
+        ]
+    }
+}
