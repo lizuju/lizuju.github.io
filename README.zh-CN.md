@@ -73,7 +73,7 @@ npm test --prefix cloudflare/sync   # 同步后端
 
 ```text
 src/                        3D 房间：three.js、TypeScript、React 界面层
-static/portfolio/           复古桌面：窗口管理、各个应用、中英文内容
+static/portfolio/           复古桌面：窗口管理、各个应用、中英文内容（/portfolio/ 和 /en/ 都由它生成）
 static/games/golden-hour/   黄金时刻：游戏包、语言层、与桌面的通信
 static/honors/  static/chat/  独立的荣誉页和聊天页
 cloudflare/sync/            同步后端：Workers + Durable Objects

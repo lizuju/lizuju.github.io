@@ -160,12 +160,13 @@ import { prepareEncryptedFiles } from './apps/sync-e2ee-files.js';
         }
 
         // Name avatar images, except decorative ones (alt="") shown beside the name itself.
-        document.querySelectorAll('img[src="' + USER.avatar + '"]').forEach((img) => {
+        const avatar = desktopApi.assetRoot + USER.avatar;
+        document.querySelectorAll(`img[src="${avatar}"]`).forEach((img) => {
             if (img.getAttribute('alt') !== '') img.alt = USER.name;
         });
 
         const favicon = document.getElementById('favicon');
-        if (favicon) favicon.href = USER.avatar;
+        if (favicon) favicon.href = avatar;
 
         desktopApi.setupParentEventBridge();
         setupDesktopShell();

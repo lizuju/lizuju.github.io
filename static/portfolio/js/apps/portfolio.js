@@ -1,48 +1,14 @@
+import { COPY_ATTRIBUTES, linesMarkup, listMarkup, projectsMarkup, skillsMarkup } from './portfolio-markup.js';
+
 (() => {
     const desktopApi = window.GavinDesktop;
     const { t } = desktopApi;
     let revealObserver;
     let projectImageObserver;
 
-    function renderList(name, items) {
-        document.querySelectorAll(`[data-list="${name}"]`).forEach((container) => {
-            const tagList = [
-                'r1ExperienceStack',
-                'navigationExperienceStack',
-                'educationHighlights'
-            ].includes(name);
-            container.replaceChildren();
-            items.forEach((item) => {
-                const element = document.createElement(tagList ? 'span' : 'li');
-                element.textContent = item;
-                container.append(element);
-            });
-        });
-    }
-
-    function renderProjects(projects, openDetails = []) {
+    function renderProjects(copy, openDetails) {
         const container = document.querySelector('[data-projects]');
         if (!container) return;
-
-        const visualTypes = [
-            'robomasterAutoAim',
-            'robomasterNavigation',
-            'vision',
-            'inventory',
-            'retrieval',
-            'resume',
-            'recommender'
-        ];
-        const visualAssets = {
-            robomasterAutoAim: 'assets/project-robomaster-autoaim.jpg',
-            robomasterNavigation: 'assets/project-robomaster-navigation.jpg',
-            vision: 'assets/project-vision.jpg',
-            inventory: 'assets/project-inventory.jpg',
-            retrieval: 'assets/project-retrieval.jpg',
-            resume: 'assets/project-resume-agent.jpg',
-            recommender: 'assets/project-taac-recommender.jpg'
-        };
-        const copy = t();
 
         projectImageObserver?.disconnect();
         projectImageObserver = new ResizeObserver(entries => {
@@ -50,84 +16,9 @@
                 if (contentRect.width > 0) target.querySelector('source').sizes = `${Math.ceil(contentRect.width)}px`;
             }
         });
-        container.replaceChildren();
-        projects.forEach((project, index) => {
-            const visual = visualTypes.includes(project.visual) ? project.visual : 'vision';
-            const card = document.createElement('article');
-            card.className = `project-card project-card--${visual} reveal`;
-
-            const meta = document.createElement('div');
-            meta.className = 'project-index';
-            meta.textContent = `${String(index + 1).padStart(2, '0')} / ${project.period}`;
-
-            const media = document.createElement('picture');
-            media.className = 'project-media';
-            const source = document.createElement('source');
-            source.type = 'image/webp';
-            const imageBase = visualAssets[visual].replace(/\.jpg$/, '');
-            source.srcset = `${imageBase}-480.webp 480w, ${imageBase}-960.webp 960w, ${imageBase}.webp 1672w`;
-            source.sizes = '1px';
-            const image = document.createElement('img');
-            image.alt = project.alt || project.title;
-            image.loading = 'lazy';
-            image.decoding = 'async';
-            image.width = 1672;
-            image.height = 941;
-            media.append(source, image);
-            image.src = visualAssets[visual];
-
-            const body = document.createElement('div');
-            body.className = 'project-body';
-            const title = document.createElement('h3');
-            title.textContent = project.title;
-            const role = document.createElement('strong');
-            role.className = 'project-role';
-            role.textContent = project.role;
-            const description = document.createElement('p');
-            description.textContent = project.body;
-            const tags = document.createElement('div');
-            tags.className = 'tags';
-            project.tags.slice(0, 5).forEach((tag) => {
-                const tagElement = document.createElement('span');
-                tagElement.textContent = tag;
-                tags.append(tagElement);
-            });
-
-            const detailsDrawer = document.createElement('details');
-            detailsDrawer.className = 'project-details';
-            detailsDrawer.open = Boolean(openDetails[index]);
-            const summary = document.createElement('summary');
-            summary.className = 'retro-button';
-            summary.textContent = copy.projectDetailLabel;
-            const details = document.createElement('ul');
-            details.className = 'detail-list';
-            project.details.forEach((detail) => {
-                const item = document.createElement('li');
-                item.textContent = detail;
-                details.append(item);
-            });
-            detailsDrawer.append(summary, details);
-
-            const result = document.createElement('p');
-            result.className = 'result-line';
-            result.textContent = project.result;
-            body.append(meta, title, role, result, description, tags, detailsDrawer);
-
-            if (project.link) {
-                const link = document.createElement('a');
-                link.className = 'project-link';
-                link.href = project.link;
-                link.target = '_blank';
-                link.rel = 'noreferrer';
-                link.textContent = copy.projectGitHub;
-                body.append(link);
-            }
-
-            card.append(media, body);
-            container.append(card);
-            projectImageObserver.observe(media);
-        });
+        container.innerHTML = projectsMarkup(copy, { assetRoot: desktopApi.assetRoot, openDetails });
         for (const media of container.querySelectorAll('.project-media')) {
+            projectImageObserver.observe(media);
             const width = media.getBoundingClientRect().width;
             if (width > 0) media.querySelector('source').sizes = `${Math.ceil(width)}px`;
         }
@@ -139,31 +30,6 @@
         if (!button) return;
         const copy = t();
         button.textContent = button.getAttribute('aria-expanded') === 'true' ? copy.awardsShowLess : copy.awardsShowAll;
-    }
-
-    function renderSkills(skills) {
-        const container = document.querySelector('[data-skills]');
-        if (!container) return;
-
-        container.replaceChildren();
-        skills.forEach((skill, index) => {
-            const card = document.createElement('article');
-            card.className = 'skill-card reveal';
-            const number = document.createElement('span');
-            number.setAttribute('aria-hidden', 'true');
-            number.textContent = String(index + 1).padStart(2, '0');
-            const title = document.createElement('h3');
-            title.textContent = skill.title;
-            const items = document.createElement('div');
-            items.className = 'skill-items';
-            skill.items.forEach((item) => {
-                const tag = document.createElement('span');
-                tag.textContent = item;
-                items.append(tag);
-            });
-            card.append(number, title, items);
-            container.append(card);
-        });
     }
 
     function setupRevealObserver() {
@@ -210,73 +76,33 @@
         const readingOffset = anchorCandidates[readingAnchorIndex]?.getBoundingClientRect().top;
 
         document.documentElement.lang = currentLang === 'zh-CN' ? 'zh-CN' : 'en';
-        document.title = currentLang === 'zh-CN'
-            ? '李祖钜 Gavin | 具身智能、机器人与计算机视觉作品集'
-            : 'Gavin Lizuju | Embodied AI, Robotics and Computer Vision Portfolio';
 
         document.querySelectorAll('[data-i18n]').forEach((element) => {
             const key = element.getAttribute('data-i18n');
             if (copy[key]) element.textContent = copy[key];
         });
 
-        document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
-            const key = element.getAttribute('data-i18n-placeholder');
-            if (copy[key]) element.setAttribute('placeholder', copy[key]);
-        });
-
-        // Screen reader labels and hover tips that have desktop copy (e.g. the main window's controls).
-        document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
-            const key = element.getAttribute('data-i18n-aria');
-            if (copy[key]) element.setAttribute('aria-label', copy[key]);
-        });
-        document.querySelectorAll('[data-i18n-title]').forEach((element) => {
-            const key = element.getAttribute('data-i18n-title');
-            if (copy[key]) element.setAttribute('title', copy[key]);
-        });
-        document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
-            const key = element.getAttribute('data-i18n-alt');
-            if (copy[key]) element.setAttribute('alt', copy[key]);
-        });
+        // Field hints, screen reader labels, hover tips, image descriptions and page metadata.
+        for (const [marker, attribute] of Object.entries(COPY_ATTRIBUTES)) {
+            document.querySelectorAll(`[${marker}]`).forEach((element) => {
+                const key = element.getAttribute(marker);
+                if (copy[key]) element.setAttribute(attribute, copy[key]);
+            });
+        }
 
         document.querySelectorAll('[data-i18n-lines]').forEach((element) => {
-            const key = element.getAttribute('data-i18n-lines');
-            if (!Array.isArray(copy[key])) return;
-            element.replaceChildren();
-            copy[key].forEach((line) => {
-                const span = document.createElement('span');
-                span.textContent = line;
-                element.append(span);
-            });
+            element.innerHTML = linesMarkup(copy[element.getAttribute('data-i18n-lines')]);
         });
-
-        renderList('r1Experience', copy.r1Experience);
-        renderList('r1ExperienceStack', copy.r1ExperienceStack);
-        renderList('navigationExperience', copy.navigationExperience);
-        renderList('navigationExperienceStack', copy.navigationExperienceStack);
-        renderList('modeling', copy.modeling);
-        renderList('robotics', copy.robotics);
-        renderList('innovation', copy.innovation);
-        renderList('otherAwards', copy.otherAwards);
-        renderList('educationHighlights', copy.educationHighlights);
-        renderProjects(copy.projects, openDetails);
-        renderSkills(copy.skills);
+        document.querySelectorAll('[data-list]').forEach((element) => {
+            element.innerHTML = listMarkup(element.dataset.list, copy[element.dataset.list]);
+        });
+        renderProjects(copy, openDetails);
+        document.querySelector('[data-skills]').innerHTML = skillsMarkup(copy.skills);
         renderAwardsToggle();
 
         if (readingAnchorIndex >= 0) {
             const restoredAnchor = document.querySelectorAll(anchorSelector)[readingAnchorIndex];
             windowScroll.scrollTop += restoredAnchor.getBoundingClientRect().top - readingOffset;
-        }
-
-        const langButton = document.querySelector('[data-lang-toggle]');
-        if (langButton) langButton.textContent = currentLang === 'zh-CN' ? 'EN' : '中文';
-
-        const taskbarLangButton = document.querySelector('[data-taskbar-lang]');
-        if (taskbarLangButton) {
-            const isChinese = currentLang === 'zh-CN';
-            const label = isChinese ? '切换为英文' : 'Switch to Chinese';
-            taskbarLangButton.textContent = isChinese ? 'EN' : '中';
-            taskbarLangButton.setAttribute('aria-label', label);
-            taskbarLangButton.title = label;
         }
 
         window.dispatchEvent(new CustomEvent('portfolio-language-change', {
@@ -398,11 +224,23 @@
     }
 
     function setupPortfolioInteractions() {
+        const switchLanguage = () => {
+            desktopApi.setLanguage(desktopApi.getLanguage() === 'zh-CN' ? 'en' : 'zh-CN');
+        };
         document.querySelectorAll('[data-lang-toggle], [data-taskbar-lang]').forEach((button) => {
             button.addEventListener('click', () => {
-                desktopApi.setLanguage(desktopApi.getLanguage() === 'zh-CN' ? 'en' : 'zh-CN');
+                switchLanguage();
                 applyLanguage();
             });
+        });
+        // The footer link opens the other language's own page. Inside the 3D room and the phone
+        // homepage the page must stay where it is, so there it switches in place like the buttons.
+        document.querySelector('[data-lang-link]').addEventListener('click', (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            switchLanguage();
+            if (desktopApi.getSessionContext() === 'direct' && !desktopApi.isMobileHomepage()) return;
+            event.preventDefault();
+            applyLanguage();
         });
 
         document.querySelector('[data-menu-toggle]')?.addEventListener('click', (event) => {

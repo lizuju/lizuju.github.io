@@ -73,7 +73,7 @@ npm test --prefix cloudflare/sync   # sync backend
 
 ```text
 src/                        3D room: three.js, TypeScript, React overlay
-static/portfolio/           Retro desktop: window manager, apps, bilingual content
+static/portfolio/           Retro desktop: window manager, apps, bilingual content (/portfolio/ and /en/ are built from it)
 static/games/golden-hour/   Golden Hour: game bundle, language layer, desktop bridge
 static/honors/  static/chat/  Standalone honors and chat pages
 cloudflare/sync/            Sync backend: Workers + Durable Objects

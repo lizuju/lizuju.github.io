@@ -4,13 +4,21 @@ const MiniCSSExtractPlugin = require('mini-css-extract-plugin');
 const fs = require('fs');
 const path = require('path');
 const { createBuildMetadata } = require('./build-metadata');
+const { PORTFOLIO_PAGES, renderPortfolioPage } = require('./render-portfolio-page');
 const TrimGeneratedTextPlugin = require('./trim-generated-text-plugin');
 
 const rootDirectory = path.resolve(__dirname, '..');
 const buildMetadata = createBuildMetadata(rootDirectory);
-const profileSchemaPath = path.resolve(rootDirectory, 'src/profile-schema.json');
+const portfolioTemplatePath = path.resolve(rootDirectory, 'static/portfolio/index.html');
+const readJson = (file) => JSON.parse(fs.readFileSync(path.resolve(rootDirectory, file), 'utf8'));
 // Each page describes itself: the schema's url must match that page's canonical link.
-const readProfileSchema = (url) => JSON.stringify({ ...JSON.parse(fs.readFileSync(profileSchemaPath, 'utf8')), url });
+const readProfileSchema = (url, language) => {
+    const schema = readJson('src/profile-schema.json');
+    const translation = language === 'en' ? readJson('src/profile-schema.en.json') : {};
+    return JSON.stringify({
+        ...schema, ...translation, url, mainEntity: { ...schema.mainEntity, ...translation.mainEntity },
+    });
+};
 const syncWindowsPath = path.resolve(rootDirectory, 'src/sync-windows.html');
 const projectWindowsPath = path.resolve(rootDirectory, 'src/project-windows.html');
 const syncOrigin = new URL(require('../static/portfolio/sync-config.json').apiBase).origin;
@@ -31,6 +39,14 @@ const contentSecurityPolicy = [
     "base-uri 'none'",
     "form-action 'none'",
 ].join('; ');
+// Fills the placeholders shared by the desktop pages: homepage, chat and honors.
+const fillPage = (html) => html
+    .replace('__SYNC_WINDOWS__', () => fs.readFileSync(syncWindowsPath, 'utf8'))
+    .replace('__PROJECT_WINDOWS__', () => fs.readFileSync(projectWindowsPath, 'utf8'))
+    .replaceAll('__ASSET_VERSION__', buildMetadata.assetVersion)
+    .replace('__CONTENT_SECURITY_POLICY__', contentSecurityPolicy);
+const fillPortfolioPage = (html, language) => renderPortfolioPage(fillPage(html), language)
+    .replace('__PROFILE_SCHEMA__', () => readProfileSchema(PORTFOLIO_PAGES[language].url, language));
 
 module.exports = {
     entry: {
@@ -71,6 +87,11 @@ module.exports = {
                 // the browser tests start the dev server without them; the production build always creates it.
                 { from: path.resolve(rootDirectory, 'build'), noErrorOnMissing: true },
                 {
+                    from: portfolioTemplatePath,
+                    to: 'en/index.html',
+                    transform: (content) => fillPortfolioPage(content.toString(), 'en'),
+                },
+                {
                 from: path.resolve(rootDirectory, 'static'),
                 // Games under static/games ship as built by their authors; minifying them again only
                 // risks breaking them.
@@ -90,14 +111,9 @@ module.exports = {
                     ].map((pattern) => path.resolve(rootDirectory, pattern)),
                 },
                 transform(content, absolutePath) {
-                    if (['portfolio/index.html', 'chat/index.html', 'honors/index.html'].some(page => absolutePath.endsWith(page))) {
-                        return content
-                            .toString()
-                            .replace('__SYNC_WINDOWS__', () => fs.readFileSync(syncWindowsPath, 'utf8'))
-                            .replace('__PROJECT_WINDOWS__', () => fs.readFileSync(projectWindowsPath, 'utf8'))
-                            .replaceAll('__ASSET_VERSION__', buildMetadata.assetVersion)
-                            .replace('__CONTENT_SECURITY_POLICY__', contentSecurityPolicy)
-                            .replace('__PROFILE_SCHEMA__', () => readProfileSchema('https://lizuju.github.io/portfolio/'));
+                    if (absolutePath === portfolioTemplatePath) return fillPortfolioPage(content.toString(), 'zh-CN');
+                    if (['chat/index.html', 'honors/index.html'].some(page => absolutePath.endsWith(page))) {
+                        return fillPage(content.toString());
                     }
                     if (absolutePath.endsWith('sitemap.xml')) {
                         return content

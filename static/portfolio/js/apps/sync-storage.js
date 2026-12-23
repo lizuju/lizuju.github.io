@@ -123,7 +123,7 @@ export function setupSyncStorage(app) {
         setNotice('syncStorageLoading');
         try {
             const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]);
-            const config = await fetch(new URL('sync-config.json', document.baseURI), { cache: 'no-store', signal });
+            const config = await fetch(new URL(`${desktop.assetRoot}sync-config.json`, document.baseURI), { cache: 'no-store', signal });
             if (!config.ok) throw new Error('unavailable');
             const { apiBase } = await config.json();
             const base = new URL(apiBase);

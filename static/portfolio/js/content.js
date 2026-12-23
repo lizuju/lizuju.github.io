@@ -8,6 +8,14 @@
 
     const CONTENT = {
         'zh-CN': {
+            pageTitle: '李祖钜 Gavin | 具身智能、机器人与计算机视觉作品集',
+            pageDescription: '李祖钜 Gavin Lizuju 的个人主页，展示宇树 R1 具身智能模仿学习、ROS 2 自主导航、RoboMaster 算法、计算机视觉、TAAC 2026 推荐算法、研究论文与竞赛荣誉。',
+            pageShareDescription: '李祖钜 Gavin Lizuju 的个人主页，展示具身智能、ROS 2 自主导航、机器人、计算机视觉、推荐系统、研究论文与竞赛荣誉。',
+            pageCardDescription: '宇树 R1 具身智能模仿学习、ROS 2 自主导航、RoboMaster 算法、TAAC 2026 推荐算法、研究论文与竞赛荣誉。',
+            pageSiteName: '李祖钜 Gavin Portfolio',
+            pageImageAlt: '李祖钜 Gavin 的机器人视觉开发作品集封面',
+            pageLocale: 'zh_CN',
+            pageLocaleAlternate: 'en_US',
             brandName: '李祖钜 Gavin',
             desktopPortfolio: '我的主页',
             desktopProjects: '项目文件',
@@ -780,6 +788,11 @@
             resumeDetails: '中文版 · 4 页 · 599 KB',
             footerName: '李祖钜 Gavin / Portfolio',
             footerTop: '回到顶部',
+            footerLanguage: 'English',
+            footerLanguageUrl: '../en/',
+            languageToggle: 'EN',
+            languageToggleShort: 'EN',
+            languageToggleLabel: '切换为英文',
             r1Experience: [
                 '基于 Vision Pro 开发双臂机械臂遥操作，以 Pinocchio + CasADi 优化式逆运动学抑制肘部漂移，以 Dex Retargeting 实现灵巧手动作重定向；解决实时控制抖动，稳定 40 Hz 控制闭环并加入断流恢复。',
                 '搭建多相机数据采集系统，针对跨主机时钟漂移实现时间同步与因果对齐，剔除失效帧保证数据质量；构建 4 路相机、24 维动作的 LeRobot 模仿学习数据集，以 HG-DAgger 人在环补采纠偏数据。',
@@ -929,6 +942,14 @@
             ]
         },
         en: {
+            pageTitle: 'Gavin Lizuju | Embodied AI, Robotics and Computer Vision Portfolio',
+            pageDescription: 'Gavin Lizuju (李祖钜) builds embodied AI and robotics: Unitree R1 imitation learning, ROS 2 navigation, RoboMaster algorithms, computer vision and research papers.',
+            pageShareDescription: 'Portfolio of Gavin Lizuju: embodied AI, ROS 2 autonomous navigation, robotics, computer vision, recommender systems, research papers and competition awards.',
+            pageCardDescription: 'Unitree R1 imitation learning, ROS 2 autonomous navigation, RoboMaster algorithms, the TAAC 2026 recommender, research papers and competition awards.',
+            pageSiteName: 'Gavin Lizuju Portfolio',
+            pageImageAlt: 'Cover of the robotics and computer vision portfolio of Gavin Lizuju',
+            pageLocale: 'en_US',
+            pageLocaleAlternate: 'zh_CN',
             brandName: 'Gavin Lizuju',
             desktopPortfolio: 'My Portfolio',
             desktopProjects: 'Project Files',
@@ -1701,6 +1722,11 @@
             resumeDetails: 'Chinese · 4 pages · 599 KB',
             footerName: 'Gavin Lizuju / Portfolio',
             footerTop: 'Back to top',
+            footerLanguage: '中文',
+            footerLanguageUrl: '../portfolio/',
+            languageToggle: '中文',
+            languageToggleShort: '中',
+            languageToggleLabel: 'Switch to Chinese',
             r1Experience: [
                 'Developed Vision Pro teleoperation for both arms, using Pinocchio + CasADi optimization-based inverse kinematics to suppress elbow drift and Dex Retargeting to map dexterous-hand motion; removed real-time control jitter to hold a stable 40 Hz control loop with stream-loss recovery.',
                 'Built a multi-camera data collection system with time synchronization and causal alignment across hosts to counter clock drift, dropping invalid frames to keep the data clean; assembled a LeRobot imitation-learning dataset with 4 cameras and 24-dimensional actions, using HG-DAgger human-in-the-loop collection for corrective data.',
